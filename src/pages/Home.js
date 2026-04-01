@@ -1,0 +1,215 @@
+import { Link } from 'react-router-dom';
+import SensorArt from '../components/SensorArt';
+import InstallationGraphic from '../components/InstallationGraphic';
+import useReveal from '../components/useReveal';
+import { installations, writing } from '../data/content';
+
+function Reveal({ children, delay = 0, className = '' }) {
+  const ref = useReveal();
+  return (
+    <div ref={ref} className={`reveal ${className}`} style={{ transitionDelay: `${delay}ms` }}>
+      {children}
+    </div>
+  );
+}
+
+function RevealBlock({ children, className = '', delay = 0 }) {
+  const ref = useReveal();
+  return (
+    <div ref={ref} className={`reveal ${className}`} style={{ transitionDelay: `${delay}ms` }}>
+      {children}
+    </div>
+  );
+}
+
+export default function Home() {
+  return (
+    <div className="pt-16">
+
+      {/* ── HERO ── */}
+      <section className="grid grid-cols-1 md:grid-cols-2 min-h-[92vh] border-b border-cream-400/60">
+        <div className="flex flex-col justify-end px-6 sm:px-10 md:px-16 lg:px-20 py-16 border-b md:border-b-0 md:border-r border-cream-400/60">
+          <Reveal><p className="label mb-6">Artist & Creative Technologist</p></Reveal>
+          <Reveal delay={100}>
+            <h1 className="font-serif text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-normal leading-[1.05] text-ink mb-6">
+              Spaces that<br />
+              listen, respond,<br />
+              <em>and remember.</em>
+            </h1>
+          </Reveal>
+          <Reveal delay={200}>
+            <p className="font-sans text-base text-stone-warm leading-relaxed max-w-sm mb-10">
+              I make sensor-driven installations — environments that respond to presence,
+              accumulate contact, and produce physical outputs: prints, sounds, drawings.
+            </p>
+          </Reveal>
+          <Reveal delay={300}>
+            <div className="flex gap-8">
+              <Link to="/installations" className="label border-b border-ink text-ink pb-0.5 hover:opacity-60 transition-opacity">
+                See installations →
+              </Link>
+              <Link to="/writing" className="label border-b border-stone-muted text-stone-muted pb-0.5 hover:text-ink hover:border-ink transition-colors">
+                Read writing →
+              </Link>
+            </div>
+          </Reveal>
+        </div>
+
+        <div className="relative flex items-center justify-center bg-cream-200 min-h-[50vh] md:min-h-0 overflow-hidden">
+          <SensorArt className="w-56 h-56 md:w-72 md:h-72" />
+          <span className="absolute bottom-8 left-8 label text-stone-muted">Sensor field study, 2024</span>
+          <div className="absolute inset-0 pointer-events-none" style={{
+            backgroundImage: 'linear-gradient(#C8C4BC22 1px, transparent 1px), linear-gradient(90deg, #C8C4BC22 1px, transparent 1px)',
+            backgroundSize: '40px 40px',
+          }} />
+        </div>
+      </section>
+
+      {/* ── INSTALLATIONS ── */}
+      <section className="border-b border-cream-400/60 bg-ink">
+        <div className="px-6 sm:px-10 md:px-16 lg:px-20 py-5 border-b border-ink-soft flex items-center justify-between">
+          <span className="label text-stone-dark">Installations</span>
+          <Link to="/installations" className="label text-stone-dark hover:text-cream-300 transition-colors">View all →</Link>
+        </div>
+
+        {/* Featured installation */}
+        <div className="grid grid-cols-1 md:grid-cols-2 border-b border-ink-soft">
+          <div className="aspect-video md:aspect-auto min-h-64 overflow-hidden border-b md:border-b-0 md:border-r border-ink-soft">
+            <InstallationGraphic id={installations[0].id} dark={true} className="w-full h-full" />
+          </div>
+          <Reveal className="flex flex-col justify-end p-6 sm:p-10 md:p-16">
+            <span className="font-mono text-[10px] text-stone-dark tracking-widest2 block mb-8">{installations[0].num}</span>
+            <div className="flex gap-2 flex-wrap mb-5">
+              {installations[0].tags.map(t => (
+                <span key={t} className="label px-2 py-0.5 border border-ink-soft text-stone-dark">{t}</span>
+              ))}
+            </div>
+            <h2 className="font-serif text-3xl md:text-4xl text-cream-200 font-normal leading-tight mb-4">
+              {installations[0].title}
+            </h2>
+            <p className="font-sans text-sm text-stone-dark leading-relaxed mb-6 max-w-sm">
+              {installations[0].description}
+            </p>
+            <div className="flex gap-6 items-center flex-wrap">
+              <Link to={`/installations/${installations[0].id}`}
+                className="label border-b border-cream-400/40 text-cream-300 pb-0.5 hover:text-cream-100 transition-colors">
+                View installation →
+              </Link>
+              {installations[0].writingId && (
+                <Link to={`/writing/${installations[0].writingId}`}
+                  className="label text-stone-dark hover:text-stone-warm transition-colors">
+                  Read essay →
+                </Link>
+              )}
+            </div>
+          </Reveal>
+        </div>
+
+        {/* Remaining installations */}
+        <div className="grid grid-cols-1 sm:grid-cols-3">
+          {installations.slice(1).map((inst, i) => (
+            <Link key={inst.id} to={`/installations/${inst.id}`}
+              className={`group border-r border-ink-soft p-6 sm:p-8 flex flex-col gap-4 hover:bg-ink-soft transition-colors duration-200 ${i === installations.slice(1).length - 1 ? 'border-r-0' : ''}`}>
+              <div className="aspect-[4/3] overflow-hidden">
+                <InstallationGraphic id={inst.id} dark={true} />
+              </div>
+              <div>
+                <span className="font-mono text-[9px] text-stone-dark tracking-widest2 block mb-2">{inst.num}</span>
+                <h3 className="font-serif text-lg text-cream-200 font-normal leading-tight mb-1">{inst.title}</h3>
+                <p className="label text-stone-dark">{inst.year} · {inst.location.split(',')[0]}</p>
+              </div>
+            </Link>
+          ))}
+        </div>
+      </section>
+
+   
+      {/* ── PROCESS TEASER ── */}
+      <section className="grid grid-cols-1 md:grid-cols-2 border-b border-cream-400/60">
+        <div className="px-10 md:px-16 lg:px-20 py-20 flex flex-col justify-center border-b md:border-b-0 md:border-r border-cream-400/60">
+          <Reveal>
+            <p className="label mb-6">Process</p>
+            <h2 className="font-serif text-3xl md:text-4xl text-ink font-normal leading-tight mb-5">
+              Sketches, diagrams,<br />and working notes.
+            </h2>
+            <p className="font-sans text-sm text-stone-warm leading-relaxed max-w-xs mb-8">
+              Drawings made while figuring things out — sensor placement diagrams, algorithm sketches,
+              material tests. The work before the work.
+            </p>
+            <Link to="/process" className="label border-b border-ink text-ink pb-0.5 hover:opacity-60 transition-opacity w-fit">
+              View process →
+            </Link>
+          </Reveal>
+        </div>
+        <div className="bg-cream-200 p-10 md:p-16 flex items-center justify-center">
+          <ProcessSketchPreview />
+        </div>
+      </section>
+
+
+      {/* ── ABOUT / DISCIPLINES TEASER ── */}
+       <section className="grid grid-cols-1 md:grid-cols-2">
+        <div className="px-10 md:px-16 lg:px-20 py-20 ">
+          <RevealBlock>
+            <p className="label mb-6">About</p>
+            <blockquote className="font-serif text-xl md:text-2xl text-ink leading-relaxed font-normal">
+              "I think of every project as a conversation between a system and its environment —
+              whether that system is code, sensors, or pigment on paper."
+            </blockquote>
+            <div className="mt-10">
+              <Link to="/about" className="label text-ink pb-0.5 hover:opacity-60 transition-opacity">
+                More about me →
+              </Link>
+            </div>
+          </RevealBlock>
+        </div>
+        <div className="px-10 md:px-16 lg:px-20 py-20 ">
+          <RevealBlock>
+            <p className="label mb-6">Disciplines</p>
+            <ul className="divide-y divide-cream-400/60">
+              {[
+                ['Software Engineering', '2019 –'],
+                ['Interactive Installation', '2021 –'],
+                ['Generative & Print Art', '2022 –'],
+                ['Sensor Systems Design', '2022 –'],
+                ['Creative Research', '2023 –'],
+              ].map(([skill, yr]) => (
+                <li key={skill} className="flex items-center justify-between py-3">
+                  <span className="font-sans text-sm text-ink">{skill}</span>
+                  <span className="label text-stone-muted">{yr}</span>
+                </li>
+              ))}
+            </ul>
+          </RevealBlock>
+        </div>
+      </section>
+
+
+    </div>
+  );
+}
+
+function ProcessSketchPreview() {
+  return (
+    <svg viewBox="0 0 340 260" className="w-full max-w-xs" aria-hidden="true">
+      {Array.from({length: 17}).map((_,i) => (
+        <line key={`v${i}`} x1={20 + i*20} y1={20} x2={20 + i*20} y2={240} stroke="#C8C4BC" strokeWidth="0.3" />
+      ))}
+      {Array.from({length: 12}).map((_,i) => (
+        <line key={`h${i}`} x1={20} y1={20 + i*20} x2={340} y2={20 + i*20} stroke="#C8C4BC" strokeWidth="0.3" />
+      ))}
+      <rect x="40" y="40" width="260" height="180" fill="none" stroke="#8A8880" strokeWidth="0.8" />
+      <circle cx="80" cy="80" r="8" fill="none" stroke="#1A1A1A" strokeWidth="0.8" />
+      <circle cx="80" cy="80" r="20" fill="none" stroke="#8A8880" strokeWidth="0.4" strokeDasharray="2,3" />
+      <circle cx="260" cy="80" r="8" fill="none" stroke="#1A1A1A" strokeWidth="0.8" />
+      <circle cx="260" cy="80" r="20" fill="none" stroke="#8A8880" strokeWidth="0.4" strokeDasharray="2,3" />
+      <circle cx="80" cy="180" r="8" fill="none" stroke="#1A1A1A" strokeWidth="0.8" />
+      <circle cx="260" cy="180" r="8" fill="none" stroke="#1A1A1A" strokeWidth="0.8" />
+      <circle cx="170" cy="130" r="8" fill="none" stroke="#1A1A1A" strokeWidth="0.8" />
+      <line x1="98" y1="80" x2="242" y2="80" stroke="#8A8880" strokeWidth="0.4" />
+      <line x1="80" y1="98" x2="80" y2="162" stroke="#8A8880" strokeWidth="0.4" />
+      <text x="110" y="76" fontSize="7" fill="#8A8880" fontFamily="DM Mono" opacity="0.8">overlap zone</text>
+      <text x="44" y="232" fontSize="7" fill="#8A8880" fontFamily="DM Mono" opacity="0.6">pir sensor placement — breath of the room, jan 2024</text>
+    </svg>
+  );
+}
