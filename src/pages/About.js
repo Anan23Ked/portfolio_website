@@ -44,7 +44,7 @@ export default function About() {
       </div>
 
       {/* Bio */}
-      <div className="px-6 sm:px-10 md:px-16 lg:px-20 py-20 border-b border-cream-400/60 max-w-3xl">
+      <div className="px-10 md:px-16 lg:px-20 py-20 border-b border-cream-400/60 max-w-3xl">
         <Reveal>
           <p className="label mb-8">Statement</p>
           <div className="space-y-5 font-sans text-base text-stone-warm leading-relaxed">
