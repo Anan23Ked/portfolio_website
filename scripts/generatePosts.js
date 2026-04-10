@@ -1,6 +1,7 @@
 const fs = require("fs");
 const path = require("path");
 const fm = require("front-matter");
+const { marked } = require("marked");
 
 const contentDir = path.join(process.cwd(), "src/data/writings");
 const contentImgDir = path.join(process.cwd(), "src/data/img");
@@ -53,7 +54,7 @@ const posts = files.map((file) => {
   return {
     slug: file.replace(".md", ""),
     ...attributes,
-    body: body.trim(),
+    body: marked(body.trim()),
   };
 });
 

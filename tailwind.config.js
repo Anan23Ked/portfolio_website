@@ -52,7 +52,16 @@ module.exports = {
           "100%": { strokeDashoffset: "0" },
         },
       },
+      typography: {
+        DEFAULT: {
+          css: {
+            h1: { fontFamily: 'ui-serif, Georgia, Cambria, "Times New Roman", Times, serif', fontWeight: 'normal' },
+            h2: { fontFamily: 'ui-serif, Georgia, Cambria, "Times New Roman", Times, serif', fontWeight: 'normal' },
+            h3: { fontFamily: 'ui-serif, Georgia, Cambria, "Times New Roman", Times, serif', fontWeight: 'normal' },
+          },
+        },
+      },
     },
   },
-  plugins: [],
+  plugins: [require('@tailwindcss/typography')],
 };

@@ -1,7 +1,7 @@
 export const installations = [
   {
-    id: "breath-of-the-room",
-    title: "Breath of the Room",
+    id: "phantom-lines-work",
+    title: "Phantom Lines",
     year: "2024",
     location: "Studio 12, Hackney Wick",
     duration: "3 weeks",
@@ -13,14 +13,14 @@ export const installations = [
     longDescription:
       "The work began with a simple question: what does a room remember? Over three weeks, PIR sensors and temperature arrays listened continuously. The resulting audio never repeated — each session was a unique composition drawn from that day's human activity. Visitors reported feeling watched, then slowly understood they were being heard.",
     tags: ["Sound", "Generative", "Sensors"],
-    writingId: "breath-process",
+    writingId: "phantom-lines-writing",
     hasPhotos: true,
     hasSketches: true,
     num: "001",
   },
   {
-    id: "light-grid-resonance",
-    title: "Light Grid Resonance",
+    id: "pyramid-of-elements-work",
+    title: "Pyramid of Elements",
     year: "2024",
     location: "Tate Exchange, London",
     duration: "1 week",
@@ -32,7 +32,7 @@ export const installations = [
     longDescription:
       "I was interested in the idea of a collaborative drawing made without intent. No visitor knew they were contributing to a composition — they were simply moving, reaching, casting shadows. The print that resulted was always a surprise to whoever received it.",
     tags: ["Light", "Touch", "Print"],
-    writingId: "light-grid-notes",
+    writingId: "pyramid-of-elements-writing",
     hasPhotos: true,
     hasSketches: true,
     num: "002",
@@ -79,13 +79,13 @@ export const installations = [
 
 export const writing = [
   {
-    id: "breath-process",
+    id: "pyramid-of-elements-writing",
     title: "What does a room remember?",
-    subtitle: "On making Breath of the Room",
+    subtitle: "On making Pyramid of Elements",
     date: "March 2024",
     readTime: "8 min",
     tags: ["Process", "Sound", "Installation"],
-    installationId: "breath-of-the-room",
+    installationId: "pyramid-of-elements-work",
     excerpt:
       "I spent two weeks wiring sensors into walls and asking a room to listen. What came back was stranger and quieter than I expected.",
     body: `I started with a question that felt almost too simple: what would it sound like if a room paid attention?

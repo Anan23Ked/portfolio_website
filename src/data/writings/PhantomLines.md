@@ -1,11 +1,11 @@
 ---
-id: "breath-process"
+id: "phantom-lines-writing"
 title: "Phantom Lines"
 subtitle: "On making Breath of the Room"
 date: "2025-12-01"
 readTime: "8 min"
 tags: ["Process", "Sound", "Installation"]
-installationId: "breath-of-the-room"
+installationId: "phantom-lines-work"
 excerpt: "Sensing the unseen. The idea for this  physical-analogue data device prototype was creating a hand that can detect the virtual world"
 coverImage: "data/img/phantomLineImage.jpeg"
 ---
