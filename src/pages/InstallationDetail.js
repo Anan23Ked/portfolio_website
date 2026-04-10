@@ -21,8 +21,8 @@ export default function InstallationDetail() {
 
       {/* Back */}
       <div className="px-10 md:px-16 lg:px-20 py-6 border-b border-ink-soft">
-        <Link to="/installations" className="label text-stone-dark hover:text-stone-warm transition-colors">
-          ← All installations
+        <Link to="/works" className="label text-stone-warm hover:text-cream-200 transition-colors">
+          ← All Works
         </Link>
       </div>
 
@@ -34,11 +34,11 @@ export default function InstallationDetail() {
       {/* Title block */}
       <div className="px-10 md:px-16 lg:px-20 py-16 border-b border-ink-soft grid grid-cols-1 md:grid-cols-2 gap-12">
         <Reveal>
-          <span className="font-mono text-[10px] text-stone-dark tracking-widest2 block mb-6">{installation.num}</span>
+          <span className="font-mono text-[10px] text-stone-warm tracking-widest2 block mb-6">{installation.num}</span>
           <h1 className="font-serif text-4xl md:text-5xl text-cream-200 font-normal leading-tight mb-4">
             {installation.title}
           </h1>
-          <p className="label text-stone-dark">{installation.year} · {installation.location}</p>
+          <p className="label text-stone-warm">{installation.year} · {installation.location}</p>
         </Reveal>
         <Reveal delay={120} className="flex items-end">
           <p className="font-sans text-base text-stone-dark leading-relaxed">
@@ -56,8 +56,8 @@ export default function InstallationDetail() {
           { label: 'Status', value: installation.status },
         ].map(({ label, value }) => (
           <div key={label} className="px-8 py-8">
-            <p className="label text-stone-dark mb-2">{label}</p>
-            <p className="font-sans text-sm text-stone-warm leading-relaxed">{value}</p>
+            <p className="label text-stone-warm mb-2">{label}</p>
+            <p className="font-sans text-sm text-cream-300 leading-relaxed">{value}</p>
           </div>
         ))}
       </div>
@@ -65,8 +65,8 @@ export default function InstallationDetail() {
       {/* Long description */}
       <div className="px-10 md:px-16 lg:px-20 py-16 border-b border-ink-soft max-w-2xl">
         <Reveal>
-          <p className="label text-stone-dark mb-8">About the work</p>
-          <p className="font-sans text-base text-stone-warm leading-relaxed">
+          <p className="label text-stone-warm mb-8">About the work</p>
+          <p className="font-sans text-base text-cream-300 leading-relaxed">
             {installation.longDescription}
           </p>
         </Reveal>
@@ -75,7 +75,7 @@ export default function InstallationDetail() {
       {/* Tags */}
       <div className="px-10 md:px-16 lg:px-20 py-8 border-b border-ink-soft flex gap-3 flex-wrap">
         {installation.tags.map(t => (
-          <span key={t} className="label px-3 py-1 border border-ink-soft text-stone-dark">{t}</span>
+          <span key={t} className="label px-3 py-1 border border-ink-soft text-stone-warm">{t}</span>
         ))}
       </div>
 
@@ -83,7 +83,7 @@ export default function InstallationDetail() {
       {relatedPost && (
         <div className="border-b border-ink-soft">
           <div className="px-10 md:px-16 lg:px-20 py-5 border-b border-ink-soft">
-            <span className="label text-stone-dark">Related writing</span>
+            <span className="label text-stone-warm">Related writing</span>
           </div>
           <Link to={`/writing/${relatedPost.id}`}
             className="group flex flex-col md:flex-row md:items-center gap-4 md:gap-12 px-10 md:px-16 lg:px-20 py-10 hover:bg-ink-soft transition-colors duration-200">
@@ -91,9 +91,9 @@ export default function InstallationDetail() {
               <h3 className="font-serif text-2xl text-cream-200 font-normal mb-2 group-hover:opacity-70 transition-opacity">
                 {relatedPost.title}
               </h3>
-              <p className="font-sans text-sm text-stone-dark leading-relaxed max-w-lg">{relatedPost.excerpt}</p>
+              <p className="font-sans text-sm text-stone-warm leading-relaxed max-w-lg">{relatedPost.excerpt}</p>
             </div>
-            <span className="label text-stone-dark flex-shrink-0">Read essay →</span>
+            <span className="label text-stone-warm flex-shrink-0">Read essay →</span>
           </Link>
         </div>
       )}
@@ -101,19 +101,19 @@ export default function InstallationDetail() {
       {/* Other installations */}
       <div className="border-t border-ink-soft">
         <div className="px-10 md:px-16 lg:px-20 py-5 border-b border-ink-soft">
-          <span className="label text-stone-dark">Other installations</span>
+          <span className="label text-stone-warm">Other Works</span>
         </div>
         <div className="grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-ink-soft">
           {otherInstallations.map(inst => (
-            <Link key={inst.id} to={`/installations/${inst.id}`}
+            <Link key={inst.id} to={`/works/${inst.id}`}
               className="group p-10 flex flex-col gap-4 hover:bg-ink-soft transition-colors duration-200">
               <div className="aspect-[16/9] overflow-hidden">
                 <InstallationGraphic id={inst.id} dark={true} />
               </div>
               <div>
-                <span className="font-mono text-[9px] text-stone-dark tracking-widest2 block mb-2">{inst.num}</span>
+                <span className="font-mono text-[9px] text-stone-warm tracking-widest2 block mb-2">{inst.num}</span>
                 <h3 className="font-serif text-xl text-cream-200 font-normal">{inst.title}</h3>
-                <p className="label text-stone-dark mt-1">{inst.year}</p>
+                <p className="label text-stone-warm mt-1">{inst.year}</p>
               </div>
             </Link>
           ))}

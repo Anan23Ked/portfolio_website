@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import useReveal from '../components/useReveal';
-import { writing, installations } from '../data/content';
+import { installations } from '../data/content';
+import { usePosts } from '../hooks/usePosts';
 
 function Reveal({ children, delay = 0, className = '' }) {
   const ref = useReveal();
@@ -8,6 +9,16 @@ function Reveal({ children, delay = 0, className = '' }) {
 }
 
 export default function Writing() {
+  const { posts: writing, loading } = usePosts();
+
+  if (loading) {
+    return <div className="pt-32 px-20 text-stone-muted">Loading...</div>;
+  }
+
+  if (!writing.length) {
+    return <div className="pt-32 px-20 text-stone-muted">No posts found.</div>;
+  }
+
   const featured = writing[0];
   const rest = writing.slice(1);
 
@@ -80,7 +91,7 @@ export default function Writing() {
                   </div>
                   {linkedInstallation && (
                     <p className="font-sans text-xs text-stone-muted mt-3">
-                      Related installation: <span className="text-ink">{linkedInstallation.title}</span>
+                      Related work: <span className="text-ink">{linkedInstallation.title}</span>
                     </p>
                   )}
                 </div>

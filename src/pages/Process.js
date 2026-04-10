@@ -69,7 +69,7 @@ function SketchCard({ sketch, index }) {
         <h3 className="font-serif text-lg text-ink font-normal mb-3 leading-snug">{sketch.title}</h3>
         <p className="font-sans text-sm text-stone-warm leading-relaxed mb-4">{sketch.description}</p>
         {linkedInstallation && (
-          <Link to={`/installations/${linkedInstallation.id}`}
+          <Link to={`/works/${linkedInstallation.id}`}
             className="label text-stone-muted hover:text-ink transition-colors border-b border-cream-400/60 pb-px text-[10px]">
             → {linkedInstallation.title}
           </Link>

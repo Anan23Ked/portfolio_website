@@ -1,6 +1,7 @@
 import { useParams, Link } from 'react-router-dom';
 import useReveal from '../components/useReveal';
-import { writing, installations } from '../data/content';
+import { installations } from '../data/content';
+import { usePost } from '../hooks/usePosts';
 
 function Reveal({ children, delay = 0, className = '' }) {
   const ref = useReveal();
@@ -9,11 +10,18 @@ function Reveal({ children, delay = 0, className = '' }) {
 
 export default function WritingPost() {
   const { id } = useParams();
-  const post = writing.find(w => w.id === id);
-  if (!post) return <div className="pt-32 px-20 text-stone-muted">Not found.</div>;
+  const { post, loading, allPosts } = usePost(id);
+
+  if (loading) {
+    return <div className="pt-32 px-20 text-stone-muted">Loading...</div>;
+  }
+
+  if (!post) {
+    return <div className="pt-32 px-20 text-stone-muted">Post not found.</div>;
+  }
 
   const linkedInstallation = installations.find(i => i.id === post.installationId);
-  const otherPosts = writing.filter(w => w.id !== id).slice(0, 2);
+  const otherPosts = allPosts.filter(p => p.id !== id && p.slug !== id).slice(0, 2);
 
   return (
     <div className="pt-16">
@@ -41,7 +49,7 @@ export default function WritingPost() {
             <span className="font-mono text-[11px] text-stone-muted">{post.date}</span>
             <span className="font-mono text-[11px] text-stone-muted">{post.readTime} read</span>
             {linkedInstallation && (
-              <Link to={`/installations/${linkedInstallation.id}`}
+              <Link to={`/works/${linkedInstallation.id}`}
                 className="label text-stone-muted hover:text-ink transition-colors border-b border-cream-400/60 pb-px">
                 {linkedInstallation.title} →
               </Link>
@@ -66,8 +74,8 @@ export default function WritingPost() {
         <div className="px-10 py-16 flex flex-col gap-10">
           {linkedInstallation && (
             <Reveal>
-              <p className="label mb-4">Related installation</p>
-              <Link to={`/installations/${linkedInstallation.id}`}
+              <p className="label mb-4">Related work</p>
+              <Link to={`/works/${linkedInstallation.id}`}
                 className="group block border border-cream-400/60 hover:border-ink transition-colors duration-200">
                 <div className="bg-ink aspect-video overflow-hidden">
                   {/* inline mini graphic */}

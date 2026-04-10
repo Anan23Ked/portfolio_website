@@ -15,9 +15,13 @@
   "devDependencies": {
     "autoprefixer": "^10.4.17",
     "postcss": "^8.4.35",
-    "tailwindcss": "^3.4.1"
+    "tailwindcss": "^3.4.1",
+    "front-matter": "^4.0.2"
   },
   "scripts": {
+    "generate:posts": "node scripts/generatePosts.js",
+    "prebuild": "npm run generate:posts",
+    "prestart": "npm run generate:posts",
     "start": "react-scripts start",
     "build": "react-scripts build",
     "test": "react-scripts test",

@@ -18,8 +18,8 @@ function App() {
         <main className="flex-1">
           <Routes>
             <Route path="/" element={<Home />} />
-            <Route path="/installations" element={<Installations />} />
-            <Route path="/installations/:id" element={<InstallationDetail />} />
+            <Route path="/works" element={<Installations />} />
+            <Route path="/works/:id" element={<InstallationDetail />} />
             <Route path="/writing" element={<Writing />} />
             <Route path="/writing/:id" element={<WritingPost />} />
             <Route path="/process" element={<Process />} />

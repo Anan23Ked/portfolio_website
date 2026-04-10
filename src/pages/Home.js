@@ -40,13 +40,13 @@ export default function Home() {
           <Reveal delay={200}>
             <p className="font-sans text-base text-stone-warm leading-relaxed max-w-sm mb-10">
               I make sensor-driven installations — environments that respond to presence,
-              accumulate contact, and produce physical outputs: prints, sounds, drawings.
+              evolve over time, and produce physical outputs: sculpture, prints, sounds, drawings.
             </p>
           </Reveal>
           <Reveal delay={300}>
             <div className="flex gap-8">
-              <Link to="/installations" className="label border-b border-ink text-ink pb-0.5 hover:opacity-60 transition-opacity">
-                See installations →
+              <Link to="/works" className="label border-b border-ink text-ink pb-0.5 hover:opacity-60 transition-opacity">
+                See Works →
               </Link>
               <Link to="/writing" className="label border-b border-stone-muted text-stone-muted pb-0.5 hover:text-ink hover:border-ink transition-colors">
                 Read writing →
@@ -68,8 +68,8 @@ export default function Home() {
       {/* ── INSTALLATIONS ── */}
       <section className="border-b border-cream-400/60 bg-ink">
         <div className="px-6 sm:px-10 md:px-16 lg:px-20 py-5 border-b border-ink-soft flex items-center justify-between">
-          <span className="label text-stone-dark">Installations</span>
-          <Link to="/installations" className="label text-stone-dark hover:text-cream-300 transition-colors">View all →</Link>
+          <span className="label text-stone-dark">Works</span>
+          <Link to="/works" className="label text-stone-dark hover:text-cream-300 transition-colors">View all →</Link>
         </div>
 
         {/* Featured installation */}
@@ -108,7 +108,7 @@ export default function Home() {
         {/* Remaining installations */}
         <div className="grid grid-cols-1 sm:grid-cols-3">
           {installations.slice(1).map((inst, i) => (
-            <Link key={inst.id} to={`/installations/${inst.id}`}
+            <Link key={inst.id} to={`/works/${inst.id}`}
               className={`group border-r border-ink-soft p-6 sm:p-8 flex flex-col gap-4 hover:bg-ink-soft transition-colors duration-200 ${i === installations.slice(1).length - 1 ? 'border-r-0' : ''}`}>
               <div className="aspect-[4/3] overflow-hidden">
                 <InstallationGraphic id={inst.id} dark={true} />
@@ -168,11 +168,12 @@ export default function Home() {
             <p className="label mb-6">Disciplines</p>
             <ul className="divide-y divide-cream-400/60">
               {[
-                ['Software Engineering', '2019 –'],
-                ['Interactive Installation', '2021 –'],
-                ['Generative & Print Art', '2022 –'],
-                ['Sensor Systems Design', '2022 –'],
-                ['Creative Research', '2023 –'],
+                ['Interactive Installation', '2026 – current'],
+                ['Sensor Systems Design', '2025 – current'],
+                ['Creative Research', '2024 – current'],
+                ['Software Development for Hardware ecosystems', '2023 – 2025'],
+                ['Software Engineering', '2019 – 2023'],
+
               ].map(([skill, yr]) => (
                 <li key={skill} className="flex items-center justify-between py-3">
                   <span className="font-sans text-sm text-ink">{skill}</span>

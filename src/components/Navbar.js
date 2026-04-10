@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 
 const links = [
-  { to: '/installations', label: 'Installations' },
+  { to: '/works', label: 'Works' },
   { to: '/writing', label: 'Writing' },
   { to: '/process', label: 'Process' },
   { to: '/about', label: 'About' },
@@ -14,7 +14,7 @@ export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
 
   // Check if current page has dark background
-  const isDarkPage = location.pathname.startsWith('/installations');
+  const isDarkPage = location.pathname.startsWith('/works');
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 20);
