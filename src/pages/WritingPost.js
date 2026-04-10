@@ -2,6 +2,8 @@ import { useParams, Link } from 'react-router-dom';
 import useReveal from '../components/useReveal';
 import { installations } from '../data/content';
 import { usePost } from '../hooks/usePosts';
+import ReactMarkdown from 'react-markdown';
+import rehypeRaw from 'rehype-raw';
 
 function Reveal({ children, delay = 0, className = '' }) {
   const ref = useReveal();
@@ -63,10 +65,20 @@ export default function WritingPost() {
 
         {/* Article body */}
         <Reveal className="px-10 md:px-16 lg:px-20 py-16 border-b lg:border-b-0 lg:border-r border-cream-400/60">
-          <div className="max-w-xl font-sans text-base text-stone-warm leading-[1.85] space-y-6">
-            {post.body.split('\n\n').map((para, i) => (
-              <p key={i}>{para}</p>
-            ))}
+          <div className="max-w-xl font-sans text-base text-stone-warm leading-[1.85]">
+            <ReactMarkdown
+              rehypePlugins={[rehypeRaw]}
+              components={{
+                h1: ({ children }) => <h1 className="font-serif text-2xl md:text-3xl text-ink font-normal leading-tight mb-6 mt-8">{children}</h1>,
+                h2: ({ children }) => <h2 className="font-serif text-xl md:text-2xl text-ink font-normal leading-tight mb-4 mt-8">{children}</h2>,
+                h3: ({ children }) => <h3 className="font-serif text-lg md:text-xl text-ink font-normal leading-tight mb-4 mt-6">{children}</h3>,
+                p: ({ children }) => <p className="mb-6">{children}</p>,
+                img: ({ src, alt, ...props }) => <img src={src} alt={alt} className="w-full h-auto my-6" {...props} />,
+                iframe: ({ src, ...props }) => <iframe src={src} className="w-full h-auto my-6" {...props} />,
+              }}
+            >
+              {post.body}
+            </ReactMarkdown>
           </div>
         </Reveal>
 
