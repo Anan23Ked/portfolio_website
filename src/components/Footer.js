@@ -1,10 +1,10 @@
 import { Link } from 'react-router-dom';
 
 const socials = [
-  { label: 'Instagram', href: 'https://instagram.com' },
+  { label: 'Instagram', href: 'https://www.instagram.com/coloured_ink/' },
   { label: 'GitHub', href: 'https://github.com/Anan23Ked' },
-  { label: 'LinkedIn', href: 'https://linkedin.com' },
-  { label: 'Email', href: 'mailto:hello@ananyakedlaya.com' },
+  { label: 'LinkedIn', href: 'https://www.linkedin.com/in/ananyakedlaya/' },
+  { label: 'Email', href: 'mailto:kedlayaananya@gmail.com' },
 ];
 
 export default function Footer() {

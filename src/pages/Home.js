@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom';
 import SensorArt from '../components/SensorArt';
 import InstallationGraphic from '../components/InstallationGraphic';
 import useReveal from '../components/useReveal';
-import { installations, writing } from '../data/content';
+import { installations } from '../data/content';
 
 function Reveal({ children, delay = 0, className = '' }) {
   const ref = useReveal();
@@ -66,25 +66,25 @@ export default function Home() {
       </section>
 
       {/* ── INSTALLATIONS ── */}
-      <section className="border-b border-cream-400/60 bg-ink">
-        <div className="px-6 sm:px-10 md:px-16 lg:px-20 py-5 border-b border-ink-soft flex items-center justify-between">
+      <section className="border-b border-cream-400/60 bg-transparent">
+        <div className="px-6 sm:px-10 md:px-16 lg:px-20 py-5 border-b border-cream-400/60 flex items-center justify-between">
           <span className="label text-stone-dark">Works</span>
-          <Link to="/works" className="label text-stone-dark hover:text-cream-300 transition-colors">View all →</Link>
+          <Link to="/works" className="label text-ink hover:text-stone-warm transition-colors">View all →</Link>
         </div>
 
         {/* Featured installation */}
-        <div className="grid grid-cols-1 md:grid-cols-2 border-b border-ink-soft">
-          <div className="aspect-video md:aspect-auto min-h-64 overflow-hidden border-b md:border-b-0 md:border-r border-ink-soft">
-            <InstallationGraphic id={installations[0].id} dark={true} className="w-full h-full" />
+        <div className="grid grid-cols-1 md:grid-cols-2 border-b border-cream-400/60">
+          <div className="aspect-video md:aspect-auto min-h-64 overflow-hidden border-b md:border-b-0 md:border-r border-cream-400/60">
+            <InstallationGraphic id={installations[0].id} dark={false} className="w-full h-full" />
           </div>
           <Reveal className="flex flex-col justify-end p-6 sm:p-10 md:p-16">
             <span className="font-mono text-[10px] text-stone-dark tracking-widest2 block mb-8">{installations[0].num}</span>
             <div className="flex gap-2 flex-wrap mb-5">
               {installations[0].tags.map(t => (
-                <span key={t} className="label px-2 py-0.5 border border-ink-soft text-stone-dark">{t}</span>
+                <span key={t} className="label px-2 py-0.5 border border-cream-400/60 text-stone-dark">{t}</span>
               ))}
             </div>
-            <h2 className="font-serif text-3xl md:text-4xl text-cream-200 font-normal leading-tight mb-4">
+            <h2 className="font-serif text-3xl md:text-4xl text-ink font-normal leading-tight mb-4">
               {installations[0].title}
             </h2>
             <p className="font-sans text-sm text-stone-dark leading-relaxed mb-6 max-w-sm">
@@ -92,7 +92,7 @@ export default function Home() {
             </p>
             <div className="flex gap-6 items-center flex-wrap">
               <Link to={`/installations/${installations[0].id}`}
-                className="label border-b border-cream-400/40 text-cream-300 pb-0.5 hover:text-cream-100 transition-colors">
+                className="label border-b border-ink text-ink pb-0.5 hover:text-stone-warm transition-colors">
                 View installation →
               </Link>
               {installations[0].writingId && (
@@ -109,13 +109,13 @@ export default function Home() {
         <div className="grid grid-cols-1 sm:grid-cols-3">
           {installations.slice(1).map((inst, i) => (
             <Link key={inst.id} to={`/works/${inst.id}`}
-              className={`group border-r border-ink-soft p-6 sm:p-8 flex flex-col gap-4 hover:bg-ink-soft transition-colors duration-200 ${i === installations.slice(1).length - 1 ? 'border-r-0' : ''}`}>
+              className={`group border-r border-cream-400/60 p-6 sm:p-8 flex flex-col gap-4 hover:bg-cream-200/50 transition-colors duration-200 ${i === installations.slice(1).length - 1 ? 'border-r-0' : ''}`}>
               <div className="aspect-[4/3] overflow-hidden">
-                <InstallationGraphic id={inst.id} dark={true} />
+                <InstallationGraphic id={inst.id} dark={false} />
               </div>
               <div>
                 <span className="font-mono text-[9px] text-stone-dark tracking-widest2 block mb-2">{inst.num}</span>
-                <h3 className="font-serif text-lg text-cream-200 font-normal leading-tight mb-1">{inst.title}</h3>
+                <h3 className="font-serif text-lg text-ink font-normal leading-tight mb-1">{inst.title}</h3>
                 <p className="label text-stone-dark">{inst.year} · {inst.location.split(',')[0]}</p>
               </div>
             </Link>

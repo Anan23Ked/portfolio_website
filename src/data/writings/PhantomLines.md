@@ -1,10 +1,10 @@
 ---
-id: "phantom-lines-writing"
+id: "phantom-lines-blog"
 title: "Phantom Lines"
-subtitle: "On making Breath of the Room"
+subtitle: "On making the invisible, visible."
 date: "2025-12-01"
 readTime: "8 min"
-tags: ["Process", "Sound", "Installation"]
+tags: ["Light", "Movement", "Sensors"]
 installationId: "phantom-lines-work"
 excerpt: "Sensing the unseen. The idea for this  physical-analogue data device prototype was creating a hand that can detect the virtual world"
 coverImage: "data/img/phantomLineImage.jpeg"

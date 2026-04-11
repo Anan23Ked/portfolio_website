@@ -7,11 +7,10 @@ function Reveal({ children, delay = 0, className = '' }) {
 }
 
 const timeline = [
-  { year: '2019', title: 'Started in software', body: 'Spent several years building data infrastructure and distributed systems — the technical foundation that now underpins the installation work.' },
-  { year: '2021', title: 'First installation', body: 'Built a sensor-driven piece for a group show at Hackney Wick. PIR sensors, a Raspberry Pi, a lot of gaffer tape, and one very confused electrician.' },
-  { year: '2022', title: 'Plotter practice begins', body: 'Started translating sensor data into physical prints using a pen plotter. The output became as important as the process.' },
-  { year: '2023', title: 'Topographic Memory', body: 'First work to be shown in an institutional context. Pressure sensor array at Goldsmiths. The daily edition prints sold out.' },
-  { year: '2024', title: 'Breath of the Room, Tate Exchange', body: 'Two exhibited works in a single year. Both sensor-based, both producing physical outputs, both asking what a space might feel or remember.' },
+  { year: '2026', title: 'First Institutional Exhibition', body: 'First work to be shown in an institutional context. A kinetic installation that responds to the presence movements and how visitors interact with ratwork through touch. A way to infer visitor behaviour in the context of art.' },
+  { year: '2025', title: 'Started a Masters Degree', body: 'Pursuing my masters drgree in Connected Environments at UCL, London. Became quite interested in the intersection of technology and art where electronics meets creative outputs and experiences.' },
+  { year: '2023', title: 'Software Development Role', body: 'Worked for almost 2 years in this sector. Scalling up applications, developing interconnected systems and building user interfaces. Gained an interest in how electronics works and how to program them.' },
+  { year: '2019', title: 'Started Bachelors Degree in Computer Science', body: 'Started in software and learnt building data infrastructure and software applications — the technical foundation that now underpins the installation work.' },
 ];
 
 export default function About() {
@@ -27,13 +26,11 @@ export default function About() {
               Ananya<br />Kedlaya
             </h1>
             <p className="font-sans text-base text-stone-warm leading-relaxed max-w-sm mb-8">
-              Artist and creative technologist based in London. I make sensor-driven
-              environments — spaces that listen to their visitors and produce physical
-              records of what they heard.
+              Artist and creative technologist based in London. I make creative works that explore people and their relationship to space, presence, and the physical world around them. My practice is focused on sensor-driven installations that use technology to make artistic and immersive experiences.
             </p>
-            <a href="mailto:hello@ananyakedlaya.com"
+            <a href="mailto:kedlayaananya@gmail.com"
               className="label border-b border-ink text-ink pb-0.5 hover:opacity-60 transition-opacity w-fit">
-              hello@ananyakedlaya.com →
+              kedlayaananya@gmail.com →
             </a>
           </Reveal>
         </div>
@@ -49,15 +46,12 @@ export default function About() {
           <p className="label mb-8">Statement</p>
           <div className="space-y-5 font-sans text-base text-stone-warm leading-relaxed">
             <p>
-              My practice is about environments that pay attention. I build installations
-              using sensors — PIR, pressure, ultrasonic, acoustic — as a form of listening to
-              space and the people who move through it.
+              My practice is about exploring how technology can be used to create meaningful interactions between people and their environment. A way to create moments of connection and reflection in the spaces we inhabit.
             </p>
             <p>
-              The outputs are always physical. A plotter print of a day's pressure data.
-              A sound composition drawn from hours of ambient sensor readings.
-              A photograph of a LED grid at the moment the last visitor left.
-              I'm interested in the idea that presence can be made visible — or holdable.
+              I combine software developmennt with hardware programming to enhance user experince of product usage and develop artistic works that merge the physical and digital.
+
+              I'm passionate about art and creativity to innovate products that merge technical boundries
             </p>
             <p>
               I came from software engineering, which shapes how I think about systems.
@@ -118,8 +112,8 @@ export default function About() {
             Open to commissions, exhibitions, residencies, and collaboration.
           </p>
           <div className="flex flex-col gap-3">
-            <a href="mailto:hello@ananyakedlaya.com" className="label border-b border-ink text-ink pb-0.5 hover:opacity-60 transition-opacity w-fit">
-              hello@ananyakedlaya.com →
+            <a href="mailto:kedlayaananya@gmail.com" className="label border-b border-ink text-ink pb-0.5 hover:opacity-60 transition-opacity w-fit">
+              kedlayaananya@gmail.com →
             </a>
             <a href="https://ananyakedlaya.com" className="label text-stone-muted hover:text-ink transition-colors w-fit">
               ananyakedlaya.com
@@ -135,8 +129,8 @@ export default function About() {
 function DotPortrait() {
   return (
     <svg viewBox="0 0 260 260" className="w-52 h-52" aria-hidden="true">
-      {Array.from({length: 13}).map((_,row) =>
-        Array.from({length: 13}).map((_,col) => {
+      {Array.from({ length: 13 }).map((_, row) =>
+        Array.from({ length: 13 }).map((_, col) => {
           const x = 14 + col * 19;
           const y = 14 + row * 19;
           const dist = Math.sqrt((col - 6) ** 2 + (row - 6) ** 2);

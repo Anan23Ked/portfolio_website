@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import { useParams } from 'react-router-dom';
 import useReveal from '../components/useReveal';
 import { installations } from '../data/content';
 import { usePosts } from '../hooks/usePosts';
@@ -9,7 +10,9 @@ function Reveal({ children, delay = 0, className = '' }) {
 }
 
 export default function Writing() {
-  const { posts: writing, loading } = usePosts();
+  const { id } = useParams();
+  const { posts: writing, loading } = usePosts(id);
+    
 
   if (loading) {
     return <div className="pt-32 px-20 text-stone-muted">Loading...</div>;
@@ -27,13 +30,13 @@ export default function Writing() {
 
       {/* Header */}
       <div className="px-10 md:px-16 lg:px-20 py-20 border-b border-cream-400/60 grid grid-cols-1 md:grid-cols-2 gap-12">
-        <Reveal>
+        <Reveal key={id}>
           <p className="label mb-6">Writing</p>
           <h1 className="font-serif text-5xl md:text-6xl font-normal text-ink leading-tight">
             Essays & process<br /><em>notes</em>
           </h1>
         </Reveal>
-        <Reveal delay={150} className="flex items-end">
+        <Reveal key={id} delay={150} className="flex items-end">
           <p className="font-sans text-base text-stone-warm leading-relaxed">
             Writing about making — the decisions, the failures, the moments when something
             stops being a prototype and starts being a piece. Mostly about the installations,
@@ -49,7 +52,7 @@ export default function Writing() {
           <WritingGraphic id={featured.installationId} />
         </div>
         <div className="flex flex-col justify-end px-10 md:px-16 py-16">
-          <Reveal>
+          <Reveal key={id}>
             <span className="label text-stone-muted mb-3 block">Featured</span>
             <div className="flex gap-2 flex-wrap mb-5">
               {featured.tags.map(t => (

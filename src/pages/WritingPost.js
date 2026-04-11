@@ -77,12 +77,14 @@ export default function WritingPost() {
                 className="group block border border-cream-400/60 hover:border-ink transition-colors duration-200">
                 <div className="bg-ink aspect-video overflow-hidden">
                   {/* inline mini graphic */}
-                  <svg viewBox="0 0 300 200" className="w-full h-full" aria-hidden="true">
-                    <rect width="300" height="200" fill="#1A1A1A" />
-                    <circle cx="150" cy="100" r="60" fill="none" stroke="#3A3836" strokeWidth="0.5" />
-                    <circle cx="150" cy="100" r="35" fill="none" stroke="#3A3836" strokeWidth="0.5" />
-                    <path d="M90 100 Q120 75 150 100 Q180 125 210 100" fill="none" stroke="#EDE9E3" strokeWidth="1" />
-                  </svg>
+                  {(() => {
+                    const thumbSrc = post.coverImage
+                      ? post.coverImage.startsWith('/')
+                        ? post.coverImage
+                        : post.coverImage.replace(/^data\/images\//, '/images/')
+                      : '/img/blog1.png';
+                    return <img src={thumbSrc} alt={linkedInstallation.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-200" />;
+                  })()}
                 </div>
                 <div className="p-4">
                   <p className="label text-stone-muted mb-1">{linkedInstallation.num}</p>

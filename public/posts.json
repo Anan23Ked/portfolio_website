@@ -1,15 +1,15 @@
 [
   {
     "slug": "PhantomLines",
-    "id": "phantom-lines-writing",
+    "id": "phantom-lines-blog",
     "title": "Phantom Lines",
-    "subtitle": "On making Breath of the Room",
+    "subtitle": "On making the invisible, visible.",
     "date": "2025-12-01",
     "readTime": "8 min",
     "tags": [
-      "Process",
-      "Sound",
-      "Installation"
+      "Light",
+      "Movement",
+      "Sensors"
     ],
     "installationId": "phantom-lines-work",
     "excerpt": "Sensing the unseen. The idea for this  physical-analogue data device prototype was creating a hand that can detect the virtual world",
@@ -18,14 +18,15 @@
   },
   {
     "slug": "PrototypingTheChange",
-    "id": "pyramid-of-elements-writing",
+    "id": "pyramid-of-elements-blog",
     "title": "Pyramid of Elements",
+    "subtitle": "On controlling lights display through constant change.",
     "date": "2025-10-15",
     "readTime": "8 min",
     "tags": [
-      "Process",
-      "Sound",
-      "Installation"
+      "Rotary Encoder",
+      "Lights",
+      "Device"
     ],
     "installationId": "pyramid-of-elements-work",
     "excerpt": "Is it possible to capture the constant physical changes in our environment that’s backed by metrics and visually appealing enough whilst blurring the lines between technical and creative progress?",
