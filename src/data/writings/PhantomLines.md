@@ -7,7 +7,6 @@ readTime: "8 min"
 tags: ["Light", "Movement", "Sensors"]
 installationId: "phantom-lines-work"
 excerpt: "Sensing the unseen. The idea for this  physical-analogue data device prototype was creating a hand that can detect the virtual world"
-coverImage: "data/img/phantomLineImage.jpeg"
 ---
 
  

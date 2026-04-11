@@ -1,4 +1,44 @@
 export const installations = [
+    {
+    id: "expressions-work",
+    title: "Expressions",
+    year: "2026",
+    location: "UCL Bartlett, London",
+    duration: "2 weeks",
+    status: "Exhibited",
+    sensors: ["Servo Motor, Camera, Raspberry Pi "],
+    output: "A puppet head with moving features, real-time, mimicking the human facial expressions that it sees.",
+    longDescription:
+      "A 6×12 grid of LED display set upon an installation called Vespera, developed from the Connected Environments Team from Center for Advanced Spatial Analysis (CASA) under The Bartlett School of Architecture. This responds to physical rotations done on a seperate device designed and developed. The final light-state of each LED is a Sine wave output that resprests the elements of life, Red, Green, Blue and a ambiant mix of colours wave simulation for Fire, Earth, Water and Air. The work explores the relationship between physical interaction and digital output, creating a dynamic and immersive experience for visitors.",
+    description:
+      "A grid of light responds to physical rotations on a separate device. Each LED's brightness is determined by a sine wave that simulates the elements of life — fire, earth, water, air — creating a dynamic interplay of color and movement.",
+    tags: ["Light", "Touch", "Print"],
+    writingId: "expressions-blog",
+    hasPhotos: true,
+    hasSketches: true,
+    num: "001",
+  },
+
+    {
+    id: "twin-piano-work",
+    title: "Twin Piano",
+    year: "2026",
+    location: "UCL Bartlett, London",
+    duration: "2 weeks",
+    status: "Exhibited",
+    sensors: ["solenoid plunger, Hall Effect Sensor"],
+    output: "Synchronour paired pianos that mimic each other's movements, creating a duet of sound and motion.",
+    longDescription:
+      "A 6×12 grid of LED display set upon an installation called Vespera, developed from the Connected Environments Team from Center for Advanced Spatial Analysis (CASA) under The Bartlett School of Architecture. This responds to physical rotations done on a seperate device designed and developed. The final light-state of each LED is a Sine wave output that resprests the elements of life, Red, Green, Blue and a ambiant mix of colours wave simulation for Fire, Earth, Water and Air. The work explores the relationship between physical interaction and digital output, creating a dynamic and immersive experience for visitors.",
+    description:
+      "A grid of light responds to physical rotations on a separate device. Each LED's brightness is determined by a sine wave that simulates the elements of life — fire, earth, water, air — creating a dynamic interplay of color and movement.",
+    tags: ["Piano", "Music", "Mechanism"],
+    writingId: "twin-piano-blog",
+    hasPhotos: true,
+    hasSketches: true,
+    num: "002",
+  },
+
   {
     id: "phantom-lines-work",
     title: "Phantom Lines",
@@ -16,7 +56,7 @@ export const installations = [
     writingId: "phantom-lines-blog",
     hasPhotos: true,
     hasSketches: true,
-    num: "001",
+    num: "003",
   },
   {
     id: "pyramid-of-elements-work",
@@ -35,12 +75,28 @@ export const installations = [
     writingId: "pyramid-of-elements-blog",
     hasPhotos: true,
     hasSketches: true,
-    num: "002",
+    num: "004",
   },
 
 ];
 
 export const processSketches = [
+    {
+    id: "expressions-sketch",
+    title: "Server motor response diagram",
+    date: "April 2026",
+    medium: "Pencil on graph paper",
+    installationId: "expressions-work",
+    description: "Early diagrams for Phone attatched to the stick to move around should move. An extentios of the hand- peircing into the virtual world, to maximise the sense of reach and immersion.",
+  },
+  {
+    id: "twin-piano-sketch",
+    title: "Piano mechanism study",
+    date: "January 2026",
+    medium: "Pen on notebook paper",
+    installationId: "twin-piano-work",
+    description: "Exploring the mechanics of how the pianos would respond to each other's movements, creating a synchronized duet of sound and motion.",
+  },
   {
     id: "phantom-lines-sketch",
     title: "Sensor placement study",

@@ -1,5 +1,6 @@
 import useReveal from '../components/useReveal';
-import { Link } from 'react-router-dom';
+import { CgFileDocument } from "react-icons/cg";
+
 
 function Reveal({ children, delay = 0, className = '' }) {
   const ref = useReveal();
@@ -31,6 +32,10 @@ export default function About() {
             <a href="mailto:kedlayaananya@gmail.com"
               className="label border-b border-ink text-ink pb-0.5 hover:opacity-60 transition-opacity w-fit">
               kedlayaananya@gmail.com →
+            </a>
+            <a href="/Resume_Ananya.pdf" target="_blank" rel="noopener noreferrer"
+              className="label border-b border-ink text-ink pb-0.5 hover:opacity-60 transition-opacity w-fit block mt-2">
+              <CgFileDocument className="inline mr-1" />Resume →
             </a>
           </Reveal>
         </div>

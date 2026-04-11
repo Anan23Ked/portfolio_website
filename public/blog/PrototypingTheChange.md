@@ -7,7 +7,6 @@ readTime: "8 min"
 tags: ["Rotary Encoder", "Lights", "Device"]
 installationId: "pyramid-of-elements-work"
 excerpt: "Is it possible to capture the constant physical changes in our environment that’s backed by metrics and visually appealing enough whilst blurring the lines between technical and creative progress?"
-coverImage: "data/img/blog1.png"
 ---
 
 <div style="font-size: 1.3em; margin-bottom: 20px; font-weight: semi-bold;">
