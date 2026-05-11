@@ -8,7 +8,7 @@ function Reveal({ children, delay = 0, className = '' }) {
   return <div ref={ref} className={`reveal ${className}`} style={{ transitionDelay: `${delay}ms` }}>{children}</div>;
 }
 
-export default function WritingPost() {
+export default function BlogPost() {
   const { id } = useParams();
   const { post, loading, allPosts } = usePost(id);
 
@@ -28,8 +28,8 @@ export default function WritingPost() {
 
       {/* Back */}
       <div className="px-10 md:px-16 lg:px-20 py-6 border-b border-cream-400/60">
-        <Link to="/writing" className="label text-stone-muted hover:text-ink transition-colors">
-          ← All writing
+        <Link to="/blog" className="label text-stone-muted hover:text-ink transition-colors">
+          ← All blog posts
         </Link>
       </div>
 
@@ -98,10 +98,10 @@ export default function WritingPost() {
           )}
 
           <Reveal key={id} delay={100}>
-            <p className="label mb-4">More writing</p>
+            <p className="label mb-4">More posts</p>
             <div className="space-y-4">
               {otherPosts.map(p => (
-                <Link key={p.id} to={`/writing/${p.id}`}
+                <Link key={p.id} to={`/blog/${p.id}`}
                   className="group block border-b border-cream-400/60 pb-4 last:border-b-0">
                   <p className="font-serif text-sm text-ink mb-1 group-hover:opacity-70 transition-opacity leading-snug">
                     {p.title}

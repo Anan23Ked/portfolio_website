@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 
 const links = [
   { to: '/works', label: 'Works' },
-  { to: '/writing', label: 'Writing' },
+  { to: '/blog', label: 'Blog' },
   { to: '/process', label: 'Process' },
   { to: '/about', label: 'About' },
 ];

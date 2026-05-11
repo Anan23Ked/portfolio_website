@@ -124,7 +124,7 @@ function InstallationRow({ installation, index }) {
             Full documentation →
           </Link>
           {installation.writingId && (
-            <Link to={`/writing/${installation.writingId}`}
+            <Link to={`/blog/${installation.writingId}`}
               className="label text-stone-muted hover:text-ink transition-colors">
               Read essay →
             </Link>

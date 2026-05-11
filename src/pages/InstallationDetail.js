@@ -81,13 +81,13 @@ export default function InstallationDetail() {
         ))}
       </div>
 
-      {/* Related writing */}
+      {/* Related blog post */}
       {relatedPost && (
         <div className="border-b border-cream-400/60">
           <div className="px-10 md:px-16 lg:px-20 py-5 border-b border-cream-400/60">
-            <span className="label text-stone-muted">Related writing</span>
+            <span className="label text-stone-muted">Related blog post</span>
           </div>
-          <Link to={`/writing/${relatedPost.id}`}
+          <Link to={`/blog/${relatedPost.id}`}
             className="group flex flex-col md:flex-row md:items-center gap-4 md:gap-12 px-10 md:px-16 lg:px-20 py-10 hover:bg-cream-50 transition-colors duration-200">
             <div className="flex-1">
               <h3 className="font-serif text-2xl text-ink font-normal mb-2 group-hover:opacity-70 transition-opacity">

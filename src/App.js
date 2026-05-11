@@ -5,8 +5,8 @@ import Footer from './components/Footer';
 import Home from './pages/Home';
 import Installations from './pages/Installations';
 import InstallationDetail from './pages/InstallationDetail';
-import Writing from './pages/Writing';
-import WritingPost from './pages/WritingPost';
+import Blog from './pages/Blog';
+import BlogPost from './pages/BlogPost';
 import Process from './pages/Process';
 import About from './pages/About';
 
@@ -20,8 +20,8 @@ function App() {
             <Route path="/" element={<Home />} />
             <Route path="/works" element={<Installations />} />
             <Route path="/works/:id" element={<InstallationDetail />} />
-            <Route path="/writing" element={<Writing />} />
-            <Route path="/writing/:id" element={<WritingPost />} />
+            <Route path="/blog" element={<Blog />} />
+            <Route path="/blog/:id" element={<BlogPost />} />
             <Route path="/process" element={<Process />} />
             <Route path="/about" element={<About />} />
           </Routes>

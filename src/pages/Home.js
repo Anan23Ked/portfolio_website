@@ -32,15 +32,15 @@ export default function Home() {
           <Reveal><p className="label mb-6">Artist & Creative Technologist</p></Reveal>
           <Reveal delay={100}>
             <h1 className="font-serif text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-normal leading-[1.05] text-ink mb-6">
-              Spaces that<br />
-              listen, respond,<br />
-              <em>and remember.</em>
+              On Intuition.<br />
+              Impressions of knowledge, feeling<br />
+              <em>and emotions.</em>
             </h1>
           </Reveal>
           <Reveal delay={200}>
             <p className="font-sans text-base text-stone-warm leading-relaxed max-w-sm mb-10">
-              I make sensor-driven installations — environments that respond to presence,
-              evolve over time, and produce physical outputs: sculpture, prints, sounds, drawings.
+              I make sensor driven interractive installations that explore the relationship between people and their environments, often site-specific and designed to
+              evolve with time.
             </p>
           </Reveal>
           <Reveal delay={300}>
@@ -48,8 +48,8 @@ export default function Home() {
               <Link to="/works" className="label border-b border-ink text-ink pb-0.5 hover:opacity-60 transition-opacity">
                 See Works →
               </Link>
-              <Link to="/writing" className="label border-b border-stone-muted text-stone-muted pb-0.5 hover:text-ink hover:border-ink transition-colors">
-                Read writing →
+              <Link to="/blog" className="label border-b border-stone-muted text-stone-muted pb-0.5 hover:text-ink hover:border-ink transition-colors">
+                Read blogs →
               </Link>
             </div>
           </Reveal>
@@ -96,7 +96,7 @@ export default function Home() {
                 View installation →
               </Link>
               {installations[0].writingId && (
-                <Link to={`/writing/${installations[0].writingId}`}
+                <Link to={`/blog/${installations[0].writingId}`}
                   className="label text-stone-dark hover:text-stone-warm transition-colors">
                   Read essay →
                 </Link>
