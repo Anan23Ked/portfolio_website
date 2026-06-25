@@ -107,9 +107,9 @@ export default function Home() {
 
         {/* Remaining installations */}
         <div className="grid grid-cols-1 sm:grid-cols-3">
-          {installations.slice(1).map((inst, i) => (
+          {installations.slice(2, 5).map((inst, i) => (
             <Link key={inst.id} to={`/works/${inst.id}`}
-              className={`group border-r border-cream-400/60 p-6 sm:p-8 flex flex-col gap-4 hover:bg-cream-200/50 transition-colors duration-200 ${i === installations.slice(1).length - 1 ? 'border-r-0' : ''}`}>
+              className={`group border-r border-cream-400/60 p-6 sm:p-8 flex flex-col gap-4 hover:bg-cream-200/50 transition-colors duration-200 ${i === 2 ? 'border-r-0' : ''}`}>
               <div className="aspect-[4/3] overflow-hidden">
                 <InstallationGraphic id={inst.id} dark={false} />
               </div>

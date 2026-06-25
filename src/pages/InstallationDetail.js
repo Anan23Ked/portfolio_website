@@ -84,7 +84,7 @@ export default function InstallationDetail() {
       {/* Related blog post */}
       {relatedPost && (
         <div className="border-b border-cream-400/60">
-          <div className="px-10 md:px-16 lg:px-20 py-5 border-b border-cream-400/60">
+          <div className="px-10 md:px-16 lg:px-20 py-5 ">
             <span className="label text-stone-muted">Related blog post</span>
           </div>
           <Link to={`/blog/${relatedPost.id}`}
@@ -95,7 +95,7 @@ export default function InstallationDetail() {
               </h3>
               <p className="font-sans text-sm text-stone-warm leading-relaxed max-w-lg">{relatedPost.excerpt}</p>
             </div>
-            <span className="label text-stone-muted flex-shrink-0">Read essay →</span>
+            {/* <span className="label text-stone-muted flex-shrink-0">Read blog →</span> */}
           </Link>
         </div>
       )}

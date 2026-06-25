@@ -1,16 +1,20 @@
 import { useState, useEffect } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 
 const links = [
   { to: '/works', label: 'Works' },
   { to: '/blog', label: 'Blog' },
-  { to: '/process', label: 'Process' },
+  // { to: '/process', label: 'Process' },
   { to: '/about', label: 'About' },
 ];
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const location = useLocation();
+
+  const isLinkActive = (to) =>
+    location.pathname === to || (to !== '/' && location.pathname.startsWith(to));
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 20);
@@ -42,7 +46,11 @@ export default function Navbar() {
           <Link
             key={to}
             to={to}
-            className="label transition-colors duration-200 text-stone-muted hover:text-ink"
+            className={
+              `label transition-colors duration-200 ${isLinkActive(to)
+                ? 'text-ink after:block after:h-px after:w-full after:bg-ink after:mt-1'
+                : 'text-stone-muted hover:text-ink'}`
+            }
           >
             {label}
           </Link>
@@ -65,7 +73,9 @@ export default function Navbar() {
             <Link
               key={to}
               to={to}
-              className="label text-base text-stone-muted"
+              className={
+                `label text-base ${isLinkActive(to) ? 'text-ink' : 'text-stone-muted'}`
+              }
             >
               {label}
             </Link>

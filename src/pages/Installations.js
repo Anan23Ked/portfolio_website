@@ -126,7 +126,7 @@ function InstallationRow({ installation, index }) {
           {installation.writingId && (
             <Link to={`/blog/${installation.writingId}`}
               className="label text-stone-muted hover:text-ink transition-colors">
-              Read essay →
+              Read Blog →
             </Link>
           )}
         </div>
