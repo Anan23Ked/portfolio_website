@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import useReveal from '../components/useReveal';
 import { Link } from 'react-router-dom';
-import { processSketches, works } from '../data/content';
+import { processSketches, works } from '../data/works';
 
 function Reveal({ children, delay = 0, className = '' }) {
   const ref = useReveal();
@@ -52,8 +52,8 @@ export default function Process() {
 
 function SketchCard({ sketch, index }) {
   const ref = useReveal();
-  const linkedInstallation = sketch.installationId
-    ? works.find(w => w.id === sketch.installationId)
+  const linkedInstallation = sketch.workId
+    ? works.find(w => w.id === sketch.workId)
     : null;
 
   return (

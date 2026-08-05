@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
-import { useParams } from 'react-router-dom';
 import useReveal from '../components/useReveal';
-import { works } from '../data/content';    //remove - take posts from generated posts.json
+import { works } from '../data/works';
+import { usePosts } from '../hooks/usePosts';
 
 function Reveal({ children, delay = 0, className = '' }) {
   const ref = useReveal();
@@ -9,11 +9,18 @@ function Reveal({ children, delay = 0, className = '' }) {
 }
 
 export default function Blog() {
-  const { id } = useParams();
-  
-  // Filter works to get only writings (those with writingId and writing fields)
-  const writings = works
-    .filter(w => w.writingId && w.subtitle && w.date)
+  const { posts, loading, error } = usePosts();
+
+  if (loading) {
+    return <div className="pt-32 px-20 text-stone-muted">Loading...</div>;
+  }
+
+  if (error) {
+    return <div className="pt-32 px-20 text-stone-muted">Error loading posts: {error}</div>;
+  }
+
+  const writings = posts
+    .filter(p => p.title && p.date)
     .sort((a, b) => new Date(b.date) - new Date(a.date));
 
   if (!writings.length) {
@@ -28,13 +35,13 @@ export default function Blog() {
 
       {/* Header */}
       <div className="px-10 md:px-16 lg:px-20 py-20 border-b border-cream-400/60 grid grid-cols-1 md:grid-cols-2 gap-12">
-        <Reveal key={id}>
+        <Reveal>
           <p className="label mb-6">Blog</p>
           <h1 className="font-serif text-5xl md:text-6xl font-normal text-ink leading-tight">
             Blogs<br />
           </h1>
         </Reveal>
-        <Reveal key={id} delay={150} className="flex items-end">
+        <Reveal delay={150} className="flex items-end">
           <p className="font-sans text-base text-stone-warm leading-relaxed">
             Writing about making — the decisions, the failures, the moments when something
             stops being a prototype and starts being a piece. Mostly about the installations,
@@ -44,13 +51,13 @@ export default function Blog() {
       </div>
 
       {/* Featured post */}
-      <Link to={`/blog/${featured.writingId}`}
+      <Link to={`/blog/${featured.id || featured.slug}`}
         className="group block grid grid-cols-1 md:grid-cols-2 border-b border-cream-400/60 hover:bg-cream-200/30 transition-colors duration-200">
         <div className="bg-cream-200 flex items-center justify-center p-16 border-b md:border-b-0 md:border-r border-cream-400/60 min-h-64">
-          <BlogGraphic id={featured.installationId} />
+          <BlogGraphic id={featured.workId} />
         </div>
         <div className="flex flex-col justify-end px-10 md:px-16 py-16">
-          <Reveal key={featured.writingId}>
+          <Reveal>
             <span className="label text-stone-muted mb-3 block">Featured</span>
             <div className="flex gap-2 flex-wrap mb-5">
               {featured.tags.map(t => (
@@ -73,10 +80,11 @@ export default function Blog() {
       {/* Rest of posts */}
       <div className="divide-y divide-cream-400/60">
         {rest.map((post, i) => {
-          const linkedInstallation = post.installationId ? works.find(w => w.id === post.installationId) : null;
+          const workId = post.workId;
+          const linkedInstallation = workId ? works.find(w => w.id === workId) : null;
           return (
-            <Reveal key={post.writingId} delay={i * 60}>
-              <Link to={`/blog/${post.writingId}`}
+            <Reveal key={post.id || post.slug} delay={i * 60}>
+              <Link to={`/blog/${post.id || post.slug}`}
                 className="group flex flex-col md:flex-row md:items-start gap-4 md:gap-12 px-10 md:px-16 lg:px-20 py-10 hover:bg-cream-200/40 transition-colors duration-200">
                 <span className="font-mono text-[11px] text-stone-muted w-28 flex-shrink-0 pt-1">{post.date}</span>
                 <div className="flex-1 min-w-0">

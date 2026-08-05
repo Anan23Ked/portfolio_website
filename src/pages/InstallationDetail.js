@@ -1,7 +1,7 @@
 import { useParams, Link } from 'react-router-dom';
 import InstallationGraphic from '../components/InstallationGraphic';
 import useReveal from '../components/useReveal';
-import { works } from '../data/content';
+import { works } from '../data/works';
 import { usePosts } from '../hooks/usePosts';
 
 function Reveal({ children, delay = 0, className = '' }) {
@@ -15,7 +15,9 @@ export default function InstallationDetail() {
   const installation = works.find(w => w.id === id);
   if (!installation) return <div className="pt-32 px-20 text-stone-muted">Not found.</div>;
 
-  const relatedPost = posts.find(p => p.id === installation.writingId);
+  const relatedPost = posts.find(
+    p => p.id === installation.blogId || p.id === installation.writingId
+  );
   const otherInstallations = works.filter(w => w.id !== id).slice(0, 2);
 
   return (

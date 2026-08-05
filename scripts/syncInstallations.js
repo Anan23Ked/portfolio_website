@@ -24,7 +24,7 @@ const expectedKeys = [
   "date",
   "readTime",
   "tags",
-  "installationId",
+  "workId",
   "excerpt",
   // Shared keys
   "writingId",
@@ -62,9 +62,13 @@ const installations = files.map((file) => {
       // Handle boolean fields
       installation[key] =
         attributes[key] !== undefined ? attributes[key] : false;
-    } else {
+      } else {
       // Handle string fields
-      installation[key] = attributes[key] !== undefined ? attributes[key] : "";
+      if (key === 'workId') {
+        installation[key] = attributes.installationId !== undefined ? attributes.installationId : (attributes.workId !== undefined ? attributes.workId : "");
+      } else {
+        installation[key] = attributes[key] !== undefined ? attributes[key] : "";
+      }
     }
   });
 
@@ -140,7 +144,7 @@ const installationsCode = newInstallations
     date: ${formatValue(installation.date)},
     readTime: ${formatValue(installation.readTime)},
     tags: ${formatValue(installation.tags)},
-    installationId: ${formatValue(installation.installationId)},
+    workId: ${formatValue(installation.workId)},
     excerpt: ${formatValue(installation.excerpt)},
     writingId: ${formatValue(installation.writingId)},
     hasPhotos: ${formatValue(installation.hasPhotos)},

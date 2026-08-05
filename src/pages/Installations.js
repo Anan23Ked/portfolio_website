@@ -1,8 +1,7 @@
 import { Link } from 'react-router-dom';
 import InstallationGraphic from '../components/InstallationGraphic';
 import useReveal from '../components/useReveal';
-import { works } from '../data/content';
-
+import { works } from '../data/works';
 function Reveal({ children, delay = 0, className = '' }) {
   const ref = useReveal();
   return <div ref={ref} className={`reveal ${className}`} style={{ transitionDelay: `${delay}ms` }}>{children}</div>;
@@ -138,8 +137,8 @@ function InstallationRow({ works, index }) {
             className="label border-b border-stone-muted text-stone-warm pb-0.5 hover:text-ink transition-colors">
             Full documentation →
           </Link>
-          {works.writingId && (
-            <Link to={`/blog/${works.writingId}`}
+          {(works.blogId || works.writingId) && (
+            <Link to={`/blog/${works.blogId || works.writingId}`}
               className="label text-stone-muted hover:text-ink transition-colors">
               Read Blog →
             </Link>

@@ -5,7 +5,7 @@ subtitle: "On reflecting one's facial expressions."
 date: "2026-04-27"
 readTime: "8 min"
 tags: ["Servos", "Movement", "Camera"]
-installationId: "Expressions-work"
+workId: "Expressions-work"
 excerpt: "Mimicking the way people show expresions on their fce. A puppet that moves its facial features to reflect what it sees."
 ---
 

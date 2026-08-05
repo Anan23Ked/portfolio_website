@@ -1,6 +1,6 @@
 import { useParams, Link } from 'react-router-dom';
 import useReveal from '../components/useReveal';
-import { works } from '../data/content';
+import { works } from '../data/works';
 import { usePost } from '../hooks/usePosts';
 
 function Reveal({ children, delay = 0, className = '' }) {
@@ -10,9 +10,8 @@ function Reveal({ children, delay = 0, className = '' }) {
 
 export default function BlogPost() {
   const { id } = useParams();
-  // Debugging line to check the id value
   const { post, loading, allPosts } = usePost(id);
- console.log("BlogPost component rendered with id: %s", id);
+
   if (loading) {
     return <div className="pt-32 px-20 text-stone-muted">Loading...</div>;
   }

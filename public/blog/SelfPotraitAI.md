@@ -5,7 +5,7 @@ subtitle: "On the meaning of self, creativity and what defines these for AI syst
 date: "2026-06-08"
 readTime: "8 min"
 tags: ["Rotary Encoder", "Lights", "Device"]
-installationId: "the-self-portrait-of-an-AI-work"
+workId: "the-self-portrait-of-an-AI-work"
 excerpt: "When artists make self-portraits, it is a reproduction of lived experiences, shared knowledge, observations of the world, self-identity and intuition- an element generated through time."
 ---
 <div style="font-size: 1.3em; margin-bottom: 20px; font-weight: semi-bold;">

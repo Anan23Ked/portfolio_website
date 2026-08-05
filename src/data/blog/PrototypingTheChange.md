@@ -5,7 +5,7 @@ subtitle: "On controlling lights display through constant change."
 date: "2025-10-15"
 readTime: "8 min"
 tags: ["Rotary Encoder", "Lights", "Device"]
-installationId: "pyramid-of-elements-work"
+workId: "pyramid-of-elements-work"
 excerpt: "Is it possible to capture the constant physical changes in our environment that’s backed by metrics and visually appealing enough whilst blurring the lines between technical and creative progress?"
 ---
 

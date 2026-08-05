@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom';
 import SensorArt from '../components/SensorArt';
 import InstallationGraphic from '../components/InstallationGraphic';
 import useReveal from '../components/useReveal';
-import { works } from '../data/content';
+import { works } from '../data/works';
 
 function Reveal({ children, delay = 0, className = '' }) {
   const ref = useReveal();
@@ -95,8 +95,8 @@ export default function Home() {
                 className="label border-b border-ink text-ink pb-0.5 hover:text-stone-warm transition-colors">
                 View installation →
               </Link>
-              {works[0].writingId && (
-                <Link to={`/blog/${works[0].writingId}`}
+              {(works[0].blogId || works[0].writingId) && (
+                <Link to={`/blog/${works[0].blogId || works[0].writingId}`}
                   className="label text-stone-dark hover:text-stone-warm transition-colors">
                   Read essay →
                 </Link>

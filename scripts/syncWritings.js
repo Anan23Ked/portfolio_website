@@ -24,7 +24,7 @@ const expectedKeys = [
   "date",
   "readTime",
   "tags",
-  "installationId",
+  "workId",
   "excerpt",
   // Shared keys
   "writingId",
@@ -62,13 +62,16 @@ const writings = files.map((file) => {
       // Handle boolean fields
       writing[key] =
         attributes[key] !== undefined ? attributes[key] : false;
-    } else {
+      } else {
       // Handle string fields - use original id as writingId for writings
       if (key === "writingId" && attributes.id) {
         writing[key] = attributes.id;
       } else if (key === "id") {
         // Don't set id for writings, only writingId
         writing[key] = "";
+      } else if (key === 'workId') {
+        // Accept legacy installationId or new workId
+        writing[key] = attributes.installationId !== undefined ? attributes.installationId : (attributes.workId !== undefined ? attributes.workId : "");
       } else {
         writing[key] = attributes[key] !== undefined ? attributes[key] : "";
       }
@@ -144,7 +147,7 @@ const writingsCode = newWritings
     date: ${formatValue(writing.date)},
     readTime: ${formatValue(writing.readTime)},
     tags: ${formatValue(writing.tags)},
-    installationId: ${formatValue(writing.installationId)},
+    workId: ${formatValue(writing.workId)},
     excerpt: ${formatValue(writing.excerpt)},
     writingId: ${formatValue(writing.writingId)},
     hasPhotos: ${formatValue(writing.hasPhotos)},

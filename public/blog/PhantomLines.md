@@ -5,7 +5,7 @@ subtitle: "On making the invisible, visible."
 date: "2025-12-01"
 readTime: "8 min"
 tags: ["Light", "Movement", "Sensors"]
-installationId: "phantom-lines-work"
+workId: "phantom-lines-work"
 excerpt: "Sensing the unseen. The idea for this  physical-analogue data device prototype was creating a hand that can detect the virtual world"
 ---
 
