@@ -1,6 +1,6 @@
 import { useParams, Link } from 'react-router-dom';
 import useReveal from '../components/useReveal';
-import { installations } from '../data/content';
+import { works } from '../data/content';
 import { usePost } from '../hooks/usePosts';
 
 function Reveal({ children, delay = 0, className = '' }) {
@@ -10,8 +10,9 @@ function Reveal({ children, delay = 0, className = '' }) {
 
 export default function BlogPost() {
   const { id } = useParams();
+  // Debugging line to check the id value
   const { post, loading, allPosts } = usePost(id);
-
+ console.log("BlogPost component rendered with id: %s", id);
   if (loading) {
     return <div className="pt-32 px-20 text-stone-muted">Loading...</div>;
   }
@@ -20,7 +21,7 @@ export default function BlogPost() {
     return <div className="pt-32 px-20 text-stone-muted">Post not found.</div>;
   }
 
-  const linkedInstallation = installations.find(i => i.id === post.installationId);
+  const linkedWork = works.find(w => w.id === post.workId);
   const otherPosts = allPosts.filter(p => p.id !== id && p.slug !== id).slice(0, 2);
 
   return (
@@ -48,10 +49,10 @@ export default function BlogPost() {
           <div className="flex gap-6 items-center">
             <span className="font-mono text-[11px] text-stone-muted">{post.date}</span>
             <span className="font-mono text-[11px] text-stone-muted">{post.readTime} read</span>
-            {linkedInstallation && (
-              <Link to={`/works/${linkedInstallation.id}`}
+            {linkedWork && (
+              <Link to={`/works/${linkedWork.id}`}
                 className="label text-stone-muted hover:text-ink transition-colors border-b border-cream-400/60 pb-px">
-                {linkedInstallation.title} →
+                {linkedWork.title} →
               </Link>
             )}
           </div>
@@ -70,10 +71,10 @@ export default function BlogPost() {
 
         {/* Sidebar */}
         <div className="px-10 py-16 flex flex-col gap-10">
-          {linkedInstallation && (
+          {linkedWork && (
             <Reveal key={id}>
               <p className="label mb-4">Related work</p>
-              <Link to={`/works/${linkedInstallation.id}`}
+              <Link to={`/works/${linkedWork.id}`}
                 className="group block border border-cream-400/60 hover:border-ink transition-colors duration-200">
                 <div className="bg-ink aspect-video overflow-hidden">
                   {/* inline mini graphic */}
@@ -83,15 +84,15 @@ export default function BlogPost() {
                         ? post.coverImage
                         : post.coverImage.replace(/^data\/images\//, '/images/')
                       : '/img/blog1.png';
-                    return <img src={thumbSrc} alt={linkedInstallation.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-200" />;
+                    return <img src={thumbSrc} alt={linkedWork.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-200" />;
                   })()}
                 </div>
                 <div className="p-4">
-                  <p className="label text-stone-muted mb-1">{linkedInstallation.num}</p>
+                  <p className="label text-stone-muted mb-1">{linkedWork.num}</p>
                   <p className="font-serif text-sm text-ink group-hover:opacity-70 transition-opacity">
-                    {linkedInstallation.title}
+                    {linkedWork.title}
                   </p>
-                  <p className="label text-stone-muted mt-1">{linkedInstallation.year}</p>
+                  <p className="label text-stone-muted mt-1">{linkedWork.year}</p>
                 </div>
               </Link>
             </Reveal>

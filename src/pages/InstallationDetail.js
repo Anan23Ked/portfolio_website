@@ -1,7 +1,7 @@
 import { useParams, Link } from 'react-router-dom';
 import InstallationGraphic from '../components/InstallationGraphic';
 import useReveal from '../components/useReveal';
-import { installations } from '../data/content';
+import { works } from '../data/content';
 import { usePosts } from '../hooks/usePosts';
 
 function Reveal({ children, delay = 0, className = '' }) {
@@ -12,11 +12,11 @@ function Reveal({ children, delay = 0, className = '' }) {
 export default function InstallationDetail() {
   const { id } = useParams();
   const { posts } = usePosts();
-  const installation = installations.find(i => i.id === id);
+  const installation = works.find(w => w.id === id);
   if (!installation) return <div className="pt-32 px-20 text-stone-muted">Not found.</div>;
 
   const relatedPost = posts.find(p => p.id === installation.writingId);
-  const otherInstallations = installations.filter(i => i.id !== id).slice(0, 2);
+  const otherInstallations = works.filter(w => w.id !== id).slice(0, 2);
 
   return (
     <div className="pt-16 bg-cream-100 min-h-screen">
@@ -40,7 +40,11 @@ export default function InstallationDetail() {
           <h1 className="font-serif text-4xl md:text-5xl text-ink font-normal leading-tight mb-4">
             {installation.title}
           </h1>
-          <p className="label text-stone-muted">{installation.year} · {installation.location}</p>
+          {(installation.year || installation.location) && (
+            <p className="label text-stone-muted">
+              {installation.year}{installation.year && installation.location ? ' · ' : ''}{installation.location}
+            </p>
+          )}
         </Reveal>
         <Reveal delay={120} className="flex items-end">
           <p className="font-sans text-base text-stone-warm leading-relaxed">
@@ -52,11 +56,11 @@ export default function InstallationDetail() {
       {/* Metadata grid */}
       <div className="grid grid-cols-2 md:grid-cols-4 border-b border-cream-400/60 divide-x divide-cream-400/60">
         {[
-          { label: 'Sensors', value: installation.sensors.join(', ') },
-          { label: 'Output', value: installation.output },
-          { label: 'Duration', value: installation.duration },
-          { label: 'Status', value: installation.status },
-        ].map(({ label, value }) => (
+          installation.technology && installation.technology.length > 0 && { label: 'Technology', value: installation.technology.join(', ') },
+          installation.output && { label: 'Output', value: installation.output },
+          installation.duration && { label: 'Duration', value: installation.duration },
+          installation.status && { label: 'Status', value: installation.status },
+        ].filter(Boolean).map(({ label, value }) => (
           <div key={label} className="px-8 py-8">
             <p className="label text-stone-muted mb-2">{label}</p>
             <p className="font-sans text-sm text-stone-warm leading-relaxed">{value}</p>

@@ -3,8 +3,8 @@ const path = require("path");
 const fm = require("front-matter");
 const { marked } = require("marked");
 
-const contentDir = path.join(process.cwd(), "src/data/writings");
-const contentImgDir = path.join(process.cwd(), "src/data/img");
+const contentDir = path.join(process.cwd(), "./src/data/blog");
+const contentImgDir = path.join(process.cwd(), "./src/data/images");
 const publicDir = path.join(process.cwd(), "public");
 const publicImgDir = path.join(publicDir, "img");
 const blogPublicDir = path.join(publicDir, "blog");

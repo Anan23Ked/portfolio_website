@@ -1,11 +1,11 @@
 ---
-id: "the-self-portrait-of-an-AI-blog "
+id: "the-self-portrait-of-an-AI-blog"
 title: "The Self-Portrait of an AI "
 subtitle: "On the meaning of self, creativity and what defines these for AI system?"
 date: "2026-06-08"
 readTime: "8 min"
 tags: ["Rotary Encoder", "Lights", "Device"]
-installationId: "pyramid-of-elements-work"
+installationId: "the-self-portrait-of-an-AI-work"
 excerpt: "When artists make self-portraits, it is a reproduction of lived experiences, shared knowledge, observations of the world, self-identity and intuition- an element generated through time."
 ---
 <div style="font-size: 1.3em; margin-bottom: 20px; font-weight: semi-bold;">

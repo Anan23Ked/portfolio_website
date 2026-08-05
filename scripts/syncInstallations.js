@@ -5,8 +5,9 @@ const fm = require("front-matter");
 const installationsDir = path.join(process.cwd(), "src/data/installations");
 const contentFile = path.join(process.cwd(), "src/data/content.js");
 
-// Expected keys in installation frontmatter (matches existing installations structure)
+// Combined keys from both installations and writings
 const expectedKeys = [
+  // Installation-specific keys
   "id",
   "title",
   "year",
@@ -17,11 +18,18 @@ const expectedKeys = [
   "output",
   "description",
   "longDescription",
+  "num",
+  // Writing-specific keys
+  "subtitle",
+  "date",
+  "readTime",
   "tags",
+  "installationId",
+  "excerpt",
+  // Shared keys
   "writingId",
   "hasPhotos",
   "hasSketches",
-  "num",
 ];
 
 // Ensure installations directory exists
@@ -66,35 +74,38 @@ const installations = files.map((file) => {
 // Read current content.js
 let contentFileContents = fs.readFileSync(contentFile, "utf8");
 
-// Check if installations export already exists
-const hasInstallationsExport = contentFileContents.includes(
-  "export const installations"
-);
+// Check if works export already exists
+const hasWorksExport = contentFileContents.includes("export const works");
 
-// Parse existing installations to avoid duplicates
-let existingIds = new Set();
-if (hasInstallationsExport) {
-  const installationsMatch = contentFileContents.match(
-    /export const installations = \[([\s\S]*?)\];/
+// Parse existing works to avoid duplicates
+let existingInstallationIds = new Set();
+if (hasWorksExport) {
+  const worksMatch = contentFileContents.match(
+    /export const works = \[([\s\S]*?)\];/
   );
-  if (installationsMatch) {
-    // Extract all existing IDs
-    const existingInstallationsStr = installationsMatch[1];
-    const idMatches = existingInstallationsStr.match(/id:\s*"([^"]+)"/g);
+  if (worksMatch) {
+    // Extract all existing IDs from installations (those without writingId)
+    const existingWorksStr = worksMatch[1];
+    const idMatches = existingWorksStr.match(/id:\s*"([^"]+)"/g);
     if (idMatches) {
       idMatches.forEach((match) => {
         const id = match.match(/"([^"]+)"/)[1];
-        existingIds.add(id);
+        if (id) {
+          // Only add if there's an actual id (installations have id, writings don't)
+          existingInstallationIds.add(id);
+        }
       });
     }
   }
 }
 
 // Filter out installations that already exist
-const newInstallations = installations.filter((i) => !existingIds.has(i.id));
+const newInstallations = installations.filter(
+  (i) => !existingInstallationIds.has(i.id)
+);
 
 if (newInstallations.length === 0) {
-  console.log("✓ All installations are already in content.js");
+  console.log("✓ All installations are already in works");
   process.exit(0);
 }
 
@@ -125,7 +136,12 @@ const installationsCode = newInstallations
     output: ${formatValue(installation.output)},
     description: ${formatValue(installation.description)},
     longDescription: ${formatValue(installation.longDescription)},
+    subtitle: ${formatValue(installation.subtitle)},
+    date: ${formatValue(installation.date)},
+    readTime: ${formatValue(installation.readTime)},
     tags: ${formatValue(installation.tags)},
+    installationId: ${formatValue(installation.installationId)},
+    excerpt: ${formatValue(installation.excerpt)},
     writingId: ${formatValue(installation.writingId)},
     hasPhotos: ${formatValue(installation.hasPhotos)},
     hasSketches: ${formatValue(installation.hasSketches)},
@@ -134,20 +150,20 @@ const installationsCode = newInstallations
   )
   .join("\n");
 
-if (hasInstallationsExport) {
-  // Append to existing installations array (before the closing ];)
+if (hasWorksExport) {
+  // Append to existing works array (before the closing ];)
   contentFileContents = contentFileContents.replace(
-    /export const installations = \[([\s\S]*?)\];/,
-    `export const installations = [$1${installationsCode}\n];`
+    /export const works = \[([\s\S]*?)\];/,
+    `export const works = [$1${installationsCode}\n];`
   );
 } else {
-  // Create new installations export at the end
-  contentFileContents += `\n\nexport const installations = [${installationsCode}\n];\n`;
+  // Create new works export at the end
+  contentFileContents += `\n\nexport const works = [${installationsCode}\n];\n`;
 }
 
 // Write updated content.js
 fs.writeFileSync(contentFile, contentFileContents, "utf8");
 
 console.log(
-  `✓ Synced ${newInstallations.length} new installation(s) to content.js`
+  `✓ Synced ${newInstallations.length} new installation(s) to works in content.js`
 );
