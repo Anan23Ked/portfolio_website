@@ -36,7 +36,7 @@ export default function Blog() {
       {/* Header */}
       <div className="px-10 md:px-16 lg:px-20 py-20 border-b border-cream-400/60 grid grid-cols-1 md:grid-cols-2 gap-12">
         <Reveal>
-          <p className="label mb-6">Blog</p>
+         
           <h1 className="font-serif text-5xl md:text-6xl font-normal text-ink leading-tight">
             Blogs<br />
           </h1>
@@ -51,35 +51,9 @@ export default function Blog() {
       </div>
 
       {/* Featured post */}
-      <Link to={`/blog/${featured.id || featured.slug}`}
-        className="group block grid grid-cols-1 md:grid-cols-2 border-b border-cream-400/60 hover:bg-cream-200/30 transition-colors duration-200">
-        <div className="bg-cream-200 flex items-center justify-center p-16 border-b md:border-b-0 md:border-r border-cream-400/60 min-h-64">
-          <BlogGraphic id={featured.workId} />
-        </div>
-        <div className="flex flex-col justify-end px-10 md:px-16 py-16">
-          <Reveal>
-            <span className="label text-stone-muted mb-3 block">Featured</span>
-            <div className="flex gap-2 flex-wrap mb-5">
-              {featured.tags.map(t => (
-                <span key={t} className="label px-2 py-0.5 border border-cream-400/60 text-stone-muted">{t}</span>
-              ))}
-            </div>
-            <h2 className="font-serif text-3xl md:text-4xl text-ink font-normal leading-tight mb-3 group-hover:opacity-70 transition-opacity">
-              {featured.title}
-            </h2>
-            <p className="font-sans text-sm text-stone-warm mb-1">{featured.subtitle}</p>
-            <p className="font-sans text-sm text-stone-warm leading-relaxed mb-6 max-w-sm">{featured.excerpt}</p>
-            <div className="flex gap-6 items-center">
-              <span className="label border-b border-ink text-ink pb-0.5">Read essay →</span>
-              <span className="label text-stone-muted">{featured.readTime} read · {featured.date}</span>
-            </div>
-          </Reveal>
-        </div>
-      </Link>
-
-      {/* Rest of posts */}
+  
       <div className="divide-y divide-cream-400/60">
-        {rest.map((post, i) => {
+        {writings.map((post, i) => {
           const workId = post.workId;
           const linkedInstallation = workId ? works.find(w => w.id === workId) : null;
           return (

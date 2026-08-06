@@ -3,6 +3,7 @@ import SensorArt from '../components/SensorArt';
 import InstallationGraphic from '../components/InstallationGraphic';
 import useReveal from '../components/useReveal';
 import { works } from '../data/works';
+import { usePosts } from '../hooks/usePosts';
 
 function Reveal({ children, delay = 0, className = '' }) {
   const ref = useReveal();
@@ -23,6 +24,10 @@ function RevealBlock({ children, className = '', delay = 0 }) {
 }
 
 export default function Home() {
+   const { posts, loading, error } = usePosts();
+   const latestPost = posts
+  ?.filter(p => p.title && p.date)
+  .sort((a, b) => new Date(b.date) - new Date(a.date))[0];
   return (
     <div className="pt-16">
 
@@ -91,14 +96,10 @@ export default function Home() {
               {works[0].description}
             </p>
             <div className="flex gap-6 items-center flex-wrap">
-              <Link to={`/installations/${works[0].id}`}
-                className="label border-b border-ink text-ink pb-0.5 hover:text-stone-warm transition-colors">
-                View installation →
-              </Link>
               {(works[0].blogId || works[0].writingId) && (
                 <Link to={`/blog/${works[0].blogId || works[0].writingId}`}
                   className="label text-stone-dark hover:text-stone-warm transition-colors">
-                  Read essay →
+                  Read Blog →
                 </Link>
               )}
             </div>
@@ -106,7 +107,7 @@ export default function Home() {
         </div>
 
         {/* Remaining installations */}
-        <div className="grid grid-cols-1 sm:grid-cols-3">
+        {/* <div className="grid grid-cols-1 sm:grid-cols-3">
           {works.slice(2, 5).map((work, i) => (
             <Link key={work.id} to={`/works/${work.id}`}
               className={`group border-r border-cream-400/60 p-6 sm:p-8 flex flex-col gap-4 hover:bg-cream-200/50 transition-colors duration-200 ${i === 2 ? 'border-r-0' : ''}`}>
@@ -120,31 +121,77 @@ export default function Home() {
               </div>
             </Link>
           ))}
-        </div>
+        </div> */}
       </section>
 
-   
-      {/* ── PROCESS TEASER ── */}
-      <section className="grid grid-cols-1 md:grid-cols-2 border-b border-cream-400/60">
-        <div className="px-10 md:px-16 lg:px-20 py-20 flex flex-col justify-center border-b md:border-b-0 md:border-r border-cream-400/60">
-          <Reveal>
-            <p className="label mb-6">Process</p>
-            <h2 className="font-serif text-3xl md:text-4xl text-ink font-normal leading-tight mb-5">
-              Sketches, diagrams,<br />and working notes.
-            </h2>
-            <p className="font-sans text-sm text-stone-warm leading-relaxed max-w-xs mb-8">
-              Drawings made while figuring things out — sensor placement diagrams, algorithm sketches,
-              material tests. The work before the work.
-            </p>
-            <Link to="/process" className="label border-b border-ink text-ink pb-0.5 hover:opacity-60 transition-opacity w-fit">
-              View process →
-            </Link>
-          </Reveal>
+<section className="border-b border-cream-400/60 py-20">
+  <div className="max-w-6xl mx-auto px-8">
+
+    {/* Header */}
+    <div className="flex justify-between items-center mb-16">
+      <p className="label">Latest Writing</p>
+
+      <Link
+        to="/blog"
+        className="label hover:opacity-60 transition-opacity"
+      >
+        View all →
+      </Link>
+    </div>
+
+    {latestPost && (
+      <div className="grid md:grid-cols-[280px_1fr] gap-16 items-start">
+
+        {/* Left */}
+        <Link
+          to={`/blog/${latestPost.id || latestPost.slug}`}
+          className="group"
+        >
+          <div className="aspect-square border border-cream-400/60 bg-cream-200 flex items-center justify-center">
+            
+          </div>
+
+          <h3 className="font-serif text-2xl mt-6 group-hover:opacity-70 transition-opacity">
+            {latestPost.title}
+          </h3>
+        </Link>
+
+        {/* Right */}
+        <div className="max-w-lg">
+
+          <p className="font-sans text-stone-warm leading-relaxed mb-8">
+            {latestPost.excerpt}
+          </p>
+
+          <div className="flex items-center gap-6 mb-6 flex-wrap">
+            {latestPost.tags.map(tag => (
+              <span
+                key={tag}
+                className="label border border-cream-400/60 px-2 py-1"
+              >
+                {tag}
+              </span>
+            ))}
+          </div>
+
+          <Link
+            to={`/blog/${latestPost.id || latestPost.slug}`}
+            className="label border-b border-ink pb-0.5"
+          >
+            Read article →
+          </Link>
+
+          <p className="label mt-5 text-stone-muted">
+            {latestPost.readTime} · {latestPost.date}
+          </p>
+
         </div>
-        <div className="bg-cream-200 p-10 md:p-16 flex items-center justify-center">
-          <ProcessSketchPreview />
-        </div>
-      </section>
+
+      </div>
+    )}
+
+  </div>
+</section>
 
 
       {/* ── ABOUT / DISCIPLINES TEASER ── */}

@@ -238,7 +238,7 @@ export const works = [
     writingId: "phantom-lines-blog",
     hasPhotos: false,
     hasSketches: false,
-    num: "",
+    num: "02",
   },
 
   {
@@ -261,7 +261,7 @@ export const works = [
     writingId: "pyramid-of-elements-blog",
     hasPhotos: false,
     hasSketches: false,
-    num: "",
+    num: "03",
   },
 
 
@@ -285,11 +285,11 @@ export const works = [
     writingId: "twin-piano-blog",
     hasPhotos: false,
     hasSketches: false,
-    num: "",
+    num: "04",
   },
 
   {
-    id: "",
+    id: "movements-work",
     title: "Movements",
     year: "",
     location: "",
@@ -308,11 +308,11 @@ export const works = [
     writingId: "Movements-blog",
     hasPhotos: false,
     hasSketches: false,
-    num: "",
+    num: "05",
   },
 
   {
-    id: "",
+    id: "the-self-portrait-of-an-AI-work",
     title: "The Self-Portrait of an AI",
     year: "",
     location: "",
@@ -331,6 +331,6 @@ export const works = [
     writingId: "the-self-portrait-of-an-AI-blog",
     hasPhotos: false,
     hasSketches: false,
-    num: "",
+    num: "06",
   },
 ];

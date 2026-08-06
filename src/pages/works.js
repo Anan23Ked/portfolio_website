@@ -15,9 +15,9 @@ export default function Installations() {
     <div className="pt-16 bg-cream-100 min-h-screen">
 
       {/* Header */}
-      <div className="px-10 md:px-16 lg:px-20 py-20 border-b border-cream-400/60 grid grid-cols-1 md:grid-cols-2 gap-12">
+      {/* <div className="px-10 md:px-16 lg:px-20 py-20 border-b border-cream-400/60 grid grid-cols-1 md:grid-cols-2 gap-12">
         <Reveal>
-          <p className="label text-stone-muted mb-6">Works</p>
+       
           <h1 className="font-serif text-5xl md:text-6xl font-normal text-ink leading-tight">
             Sensor-driven<br /><em>Environments</em>
           </h1>
@@ -29,6 +29,26 @@ export default function Installations() {
             Scluptures you can touch, experience embodied movement and interact with it at free will. 
           </p>
         </Reveal>
+      </div> */}
+
+      <div className="px-10 md:px-20 py-28 border-b border-cream-400/60">
+
+        <p className="label mb-6">
+          Installations
+        </p>
+
+        <h1 className="font-serif text-6xl md:text-7xl max-w-4xl leading-none mb-10">
+          Selected works exploring
+          sensing, interaction
+          and physical space.
+        </h1>
+
+        <p className="max-w-xl font-sans text-stone-warm leading-relaxed">
+          These works investigate how technology can reveal
+          invisible relationships between people, spaces and
+          the environments they inhabit.
+        </p>
+
       </div>
 
       {/* Installations list */}
@@ -70,81 +90,104 @@ export default function Installations() {
   );
 }
 
+{/* <p className="hidden lg:block absolute -left-24 top-0 font-serif text-[8rem] text-cream-300 select-none pointer-events-none">
+              {works.num}
+            </p>
+
+            <p className="label lg:hidden mb-4">
+              {works.num}
+            </p> */}
 function InstallationRow({ works, index }) {
   const ref = useReveal();
-  const reversed = index % 2 !== 0;
 
-  return (
-    <div ref={ref} className="reveal grid grid-cols-1 md:grid-cols-2">
-      {/* Graphic */}
-      <div className={`min-h-72 md:min-h-96 overflow-hidden border-b md:border-b-0 ${reversed ? 'md:order-last md:border-l' : 'md:border-r'} border-cream-400/60`}>
-        <InstallationGraphic id={works.id} dark={true} className="w-full h-full" />
-      </div>
+return (
+  <article
+    ref={ref}
+    className="reveal border-t border-cream-400/60 py-20"
+  >
+    <div className="max-w-6xl mx-auto px-10 md:px-16 lg:px-20">
 
-      {/* Info */}
-      <div className="flex flex-col justify-between p-10 md:p-16">
-        <div>
-          <div className="flex items-start justify-between mb-8">
-            <span className="font-mono text-[10px] text-stone-muted tracking-widest2">{works.num}</span>
-            {works.status && (
-              <span className={`label px-2 py-0.5 border text-[9px] ${works.status === 'Exhibited' ? 'border-stone-muted text-stone-muted' : 'border-stone-muted text-stone-muted'}`}>
-                {works.status}
-              </span>
-            )}
-          </div>
-          <div className="flex gap-2 flex-wrap mb-5">
-            {works.tags.map(t => (
-              <span key={t} className="label px-2 py-0.5 border border-cream-400/60 text-stone-muted">{t}</span>
-            ))}
-          </div>
-          <h2 className="font-serif text-3xl md:text-4xl text-ink font-normal leading-tight mb-4">
+      {/* <div className="grid grid-cols-1 md:grid-cols-12 gap-12 lg:gap-16 items-start"> */}
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-12 xl:gap-24 items-start">
+
+        {/* Number */}
+        <div className="hidden md:flex md:col-span-1 justify-center">
+          <span className="font-serif text-[7rem] lg:text-[6rem] leading-none text-cream-300 select-none">
+            {works.num}
+          </span>
+        </div>
+
+        {/* Text */}
+        <div className="md:col-span-7">
+
+          <h2 className="font-serif text-4xl md:text-5xl leading-tight text-ink mb-5">
             {works.title}
           </h2>
-          <p className="font-sans text-sm text-stone-warm leading-relaxed mb-6">
+
+          <p className="font-sans text-base leading-relaxed text-stone-warm max-w-xl mb-10">
             {works.description}
           </p>
-          {(works.location || works.output || works.technology || works.duration) && (
-            <div className="grid grid-cols-2 gap-4 border-t border-cream-400/60 pt-6 mb-8">
-              {works.location && (
-                <div>
-                  <p className="label text-stone-muted mb-1">Location</p>
-                  <p className="font-sans text-xs text-stone-warm">{works.location}</p>
-                </div>
-              )}
-              {works.output && (
-                <div>
-                  <p className="label text-stone-muted mb-1">Output</p>
-                  <p className="font-sans text-xs text-stone-warm">{works.output}</p>
-                </div>
-              )}
-              {works.technology && works.technology.length > 0 && (
-                <div>
-                  <p className="label text-stone-muted mb-1">Technology</p>
-                  <p className="font-sans text-xs text-stone-warm">{works.technology.join(', ')}</p>
-                </div>
-              )}
-              {works.duration && (
-                <div>
-                  <p className="label text-stone-muted mb-1">Duration</p>
-                  <p className="font-sans text-xs text-stone-warm">{works.duration}</p>
-                </div>
-              )}
+
+          <div className="flex flex-wrap gap-x-8 gap-y-3 text-sm text-stone-muted mb-10">
+
+            {works.location && <span>{works.location}</span>}
+            {works.year && <span>{works.year}</span>}
+            {works.output && <span>{works.output}</span>}
+
+          </div>
+
+          {works.technology?.length > 0 && (
+            <div className="flex flex-wrap gap-2 mb-10">
+              {works.technology.map(t => (
+                <span
+                  key={t}
+                  className="label border border-cream-400/60 px-2 py-1"
+                >
+                  {t}
+                </span>
+              ))}
             </div>
           )}
-        </div>
-        <div className="flex gap-6 flex-wrap">
-          <Link to={`/works/${works.id}`}
-            className="label border-b border-stone-muted text-stone-warm pb-0.5 hover:text-ink transition-colors">
-            Full documentation →
-          </Link>
+
           {(works.blogId || works.writingId) && (
-            <Link to={`/blog/${works.blogId || works.writingId}`}
-              className="label text-stone-muted hover:text-ink transition-colors">
-              Read Blog →
+            <Link
+              to={`/blog/${works.blogId || works.writingId}`}
+              className="label border-b border-ink pb-0.5 hover:opacity-60 transition-opacity"
+            >
+              Read Journal →
             </Link>
           )}
+
         </div>
+
+        {/* Graphic */}
+        <div className="md:col-span-4">
+
+          <Link
+            to={`/installations/${works.id}`}
+            className="group block"
+          >
+            <div className="aspect-square border border-cream-400/60 flex items-center justify-center hover:bg-cream-200/30 transition-colors">
+
+              <InstallationGraphic
+                id={works.id}
+                dark
+                className="w-full h-full p-8"
+              />
+
+            </div>
+
+            <p className="label mt-4 text-center group-hover:opacity-60 transition-opacity">
+              View work
+            </p>
+
+          </Link>
+
+        </div>
+
       </div>
+
     </div>
-  );
+  </article>
+);
 }
