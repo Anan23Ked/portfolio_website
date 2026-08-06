@@ -4,6 +4,7 @@ import InstallationGraphic from '../components/InstallationGraphic';
 import useReveal from '../components/useReveal';
 import { works } from '../data/works';
 import { usePosts } from '../hooks/usePosts';
+import coverImage from '../data/images/cover.png';
 
 function Reveal({ children, delay = 0, className = '' }) {
   const ref = useReveal();
@@ -33,7 +34,7 @@ export default function Home() {
 
       {/* ── HERO ── */}
       <section className="grid grid-cols-1 md:grid-cols-2 min-h-[92vh] border-b border-cream-400/60">
-        <div className="flex flex-col justify-end px-6 sm:px-10 md:px-16 lg:px-20 py-16 border-b md:border-b-0 md:border-r border-cream-400/60">
+        <div className="flex flex-col justify-center px-6 sm:px-10 md:px-16 lg:px-20 py-16 border-b md:border-b-0 md:border-r border-cream-400/60">
           <Reveal><p className="label mb-6">Artist & Creative Technologist</p></Reveal>
           <Reveal delay={100}>
             <h1 className="font-serif text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-normal leading-[1.05] text-ink mb-6">
@@ -60,14 +61,30 @@ export default function Home() {
           </Reveal>
         </div>
 
-        <div className="relative flex items-center justify-center bg-cream-200 min-h-[50vh] md:min-h-0 overflow-hidden">
-          <SensorArt className="w-56 h-56 md:w-72 md:h-72" />
+        {/* <div className="relative flex items-center justify-center bg-cream-200 min-h-[50vh] md:min-h-0 overflow-hidden">
+          <img src={coverImage} alt="Cover image" className="w-full h-full object-cover" />
           <span className="absolute bottom-8 left-8 label text-stone-muted">Sensor field study, 2024</span>
-          <div className="absolute inset-0 pointer-events-none" style={{
-            backgroundImage: 'linear-gradient(#C8C4BC22 1px, transparent 1px), linear-gradient(90deg, #C8C4BC22 1px, transparent 1px)',
-            backgroundSize: '40px 40px',
-          }} />
-        </div>
+        </div> */}
+{/* 
+        <div className="relative h-[60vh] overflow-hidden">
+  <img
+    src={coverImage}
+    alt="Cover image"
+    className="w-full h-full object-cover"
+  />
+</div> */}
+
+{/* <img
+  src={coverImage}
+  alt="Cover image"
+  className="w-full h-auto"
+/> */}
+
+<img
+  src={coverImage}
+  alt="Cover image"
+  className="w-full h-full object-contain"
+/>
       </section>
 
       {/* ── INSTALLATIONS ── */}

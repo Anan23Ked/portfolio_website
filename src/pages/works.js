@@ -1,7 +1,9 @@
 import { Link } from 'react-router-dom';
-import InstallationGraphic from '../components/InstallationGraphic';
 import useReveal from '../components/useReveal';
 import { works } from '../data/works';
+// import movementsImage from '../data/images/movements-work.jpeg';
+
+
 function Reveal({ children, delay = 0, className = '' }) {
   const ref = useReveal();
   return <div ref={ref} className={`reveal ${className}`} style={{ transitionDelay: `${delay}ms` }}>{children}</div>;
@@ -90,13 +92,6 @@ export default function Installations() {
   );
 }
 
-{/* <p className="hidden lg:block absolute -left-24 top-0 font-serif text-[8rem] text-cream-300 select-none pointer-events-none">
-              {works.num}
-            </p>
-
-            <p className="label lg:hidden mb-4">
-              {works.num}
-            </p> */}
 function InstallationRow({ works, index }) {
   const ref = useReveal();
 
@@ -132,7 +127,7 @@ return (
 
             {works.location && <span>{works.location}</span>}
             {works.year && <span>{works.year}</span>}
-            {works.output && <span>{works.output}</span>}
+            {works.output && <span>Output: {works.output}</span>}
 
           </div>
 
@@ -169,12 +164,8 @@ return (
           >
             <div className="aspect-square border border-cream-400/60 flex items-center justify-center hover:bg-cream-200/30 transition-colors">
 
-              <InstallationGraphic
-                id={works.id}
-                dark
-                className="w-full h-full p-8"
-              />
-
+              {/* <img src={`./data/images/${works.id}.jpeg`} alt={works.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-200" />   */}
+              <img src={works.coverImage } alt={works.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-200" />
             </div>
 
             <p className="label mt-4 text-center group-hover:opacity-60 transition-opacity">

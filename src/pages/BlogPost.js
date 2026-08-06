@@ -78,10 +78,8 @@ export default function BlogPost() {
                 <div className="bg-ink aspect-video overflow-hidden">
                   {/* inline mini graphic */}
                   {(() => {
-                    const thumbSrc = post.coverImage
-                      ? post.coverImage.startsWith('/')
-                        ? post.coverImage
-                        : post.coverImage.replace(/^data\/images\//, '/images/')
+                    const thumbSrc = post.coverImage && post.coverImage.startsWith('/')
+                      ? post.coverImage
                       : '/img/blog1.png';
                     return <img src={thumbSrc} alt={linkedWork.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-200" />;
                   })()}

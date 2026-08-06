@@ -1,5 +1,5 @@
-import { works, processSketches } from './content';
+import { works } from './content';
 
-export { works, processSketches };
+export { works };
 
 export default works;

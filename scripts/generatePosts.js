@@ -1,27 +1,34 @@
 const fs = require("fs");
+const sharp = require('sharp');
 const path = require("path");
 const fm = require("front-matter");
 const { marked } = require("marked");
 
 const contentDir = path.join(process.cwd(), "./src/data/blog");
-const contentImgDir = path.join(process.cwd(), "./src/data/images");
+const contentWorkImgDir = path.join(process.cwd(), "./src/data/images/works_img");
+const contentBlogImgDir = path.join(process.cwd(), "./src/data/images/blog_thumb_img");
+
 const publicDir = path.join(process.cwd(), "public");
-const publicImgDir = path.join(publicDir, "img");
+const publicWorkImgDir = path.join(publicDir, "img/works");
+const publicBlogImgDir = path.join(publicDir, "img/blog");
 const blogPublicDir = path.join(publicDir, "blog");
 
 // Ensure directories exist
 if (!fs.existsSync(blogPublicDir)) {
   fs.mkdirSync(blogPublicDir, { recursive: true });
 }
-if (!fs.existsSync(publicImgDir)) {
-  fs.mkdirSync(publicImgDir, { recursive: true });
+if (!fs.existsSync(publicWorkImgDir)) {
+  fs.mkdirSync(publicWorkImgDir, { recursive: true });
 }
 
-// Create writings directory if it doesn't exist
-if (!fs.existsSync(contentDir)) {
-  fs.mkdirSync(contentDir, { recursive: true });
-  console.log(`Created ${contentDir} directory`);
+if (!fs.existsSync(publicBlogImgDir)) {
+  fs.mkdirSync(publicBlogImgDir, { recursive: true });
 }
+
+// Image processing task list and processed-work tracker
+const imageTasks = [];
+const processedWorkIds = new Set();
+
 
 const files = fs.readdirSync(contentDir).filter(file => file.endsWith('.md'));
 
@@ -40,15 +47,49 @@ const posts = files.map((file) => {
     path.join(blogPublicDir, file)
   );
 
-  // Ensure coverImage path is correct
-  if (attributes.coverImage && attributes.coverImage.startsWith("data/img/")) {
+  // Ensure coverImage path is correct and schedule processing
+  // We'll collect async image tasks and run them after building posts
+  if (attributes.coverImage) {
     const imgName = path.basename(attributes.coverImage);
-    const srcImgPath = path.join(contentImgDir, imgName);
-    const destImgPath = path.join(publicImgDir, imgName);
-    if (fs.existsSync(srcImgPath)) {
-      fs.copyFileSync(srcImgPath, destImgPath);
+    const markdownDir = path.dirname(filePath);
+    // possible locations for source images
+    const candidates = [
+      path.join(contentBlogImgDir, imgName),
+      path.join(process.cwd(), './src/data/images', imgName),
+      path.join(markdownDir, attributes.coverImage),
+      path.join(process.cwd(), attributes.coverImage || ''),
+    ];
+    let srcImgPath = candidates.find(p => p && fs.existsSync(p));
+    if (srcImgPath) {
+      // schedule processing into public blog images using writingId | id | slug as base
+      const imageId = attributes.writingId || attributes.id || file.replace('.md', '');
+      imageTasks.push(processImage(srcImgPath, publicBlogImgDir, imageId));
+      // set canonical URLs for runtime
+      attributes.coverImage = `/img/blog/${imageId}-cover.jpg`;
+      attributes.thumb = `/img/blog/${imageId}-thumb.jpg`;
+    } else {
+      console.warn(`Could not find cover image for ${file}: ${attributes.coverImage}`);
+      attributes.coverImage = '/img/blog1.png';
     }
-    attributes.coverImage = `/img/${imgName}`;
+  }
+
+  // If this post links to a work, try to process a work image as well
+  if (attributes.workId) {
+    const workId = attributes.workId;
+    const workCandidates = [
+      path.join(contentWorkImgDir, `${workId}.png`),
+      path.join(contentWorkImgDir, `${workId}.jpeg`),
+      path.join(contentBlogImgDir, `${workId}-thumb.jpeg`),
+      path.join(contentBlogImgDir, `${workId}-thumb.jpg`),
+      path.join(process.cwd(), './src/data/images', `${workId}.png`),
+      path.join(process.cwd(), './src/data/images', `${workId}.jpeg`),
+      path.join(process.cwd(), './src/data/images', `${workId}.jpg`),
+    ];
+    const workSrc = workCandidates.find(p => p && fs.existsSync(p));
+    if (workSrc && !processedWorkIds.has(workId)) {
+      processedWorkIds.add(workId);
+      imageTasks.push(processImage(workSrc, publicWorkImgDir, workId));
+    }
   }
 
   return {
@@ -61,10 +102,30 @@ const posts = files.map((file) => {
 // sort newest first
 posts.sort((a, b) => new Date(b.date) - new Date(a.date));
 
-// write posts.json
-fs.writeFileSync(
-  path.join(publicDir, "posts.json"),
-  JSON.stringify(posts, null, 2)
-);
+// wait for image processing tasks, then write posts.json
+Promise.all(imageTasks)
+  .then(() => {
+    fs.writeFileSync(
+      path.join(publicDir, "posts.json"),
+      JSON.stringify(posts, null, 2)
+    );
+    console.log(`✓ posts.json generated with ${posts.length} posts`);
+  })
+  .catch((err) => {
+    console.error('Error processing images:', err);
+    // still write posts.json even if images failed
+    fs.writeFileSync(
+      path.join(publicDir, "posts.json"),
+      JSON.stringify(posts, null, 2)
+    );
+    console.log(`✓ posts.json generated with ${posts.length} posts (images errored)`);
+  });
 
-console.log(`✓ posts.json generated with ${posts.length} posts`);
+
+async function processImage(srcPath, outDir, id) {
+  // ensure output directory exists
+  fs.mkdirSync(outDir, { recursive: true });
+  await sharp(srcPath).rotate().resize(1200).jpeg({ quality: 90 }).toFile(`${outDir}/${id}-cover.jpg`);
+  await sharp(srcPath).resize(800).jpeg({ quality: 90 }).toFile(`${outDir}/${id}-800.jpg`);
+  await sharp(srcPath).resize(320).jpeg({ quality: 80 }).toFile(`${outDir}/${id}-thumb.jpg`);
+}

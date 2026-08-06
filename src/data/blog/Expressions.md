@@ -6,6 +6,7 @@ date: "2026-04-27"
 readTime: "8 min"
 tags: ["Servos", "Movement", "Camera"]
 workId: "Expressions-work"
+coverImage: "../images/works_img/expression.jpg"
 excerpt: "Mimicking the way people show expresions on their fce. A puppet that moves its facial features to reflect what it sees."
 ---
 

@@ -8,6 +8,11 @@ yarn-error.log*
 build/
 dist/
 
+public/*
+public/blog*
+src/data/images/*
+src/data/blog/*
+
 # Environment variables
 .env
 .env.local

@@ -6,6 +6,7 @@ date: "2025-10-15"
 readTime: "8 min"
 tags: ["Rotary Encoder", "Lights", "Device"]
 workId: "pyramid-of-elements-work"
+coverImage: "../images/works_img/Pyramid.jpeg"
 excerpt: "Is it possible to capture the constant physical changes in our environment that’s backed by metrics and visually appealing enough whilst blurring the lines between technical and creative progress?"
 ---
 

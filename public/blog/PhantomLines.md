@@ -6,6 +6,7 @@ date: "2025-12-01"
 readTime: "8 min"
 tags: ["Light", "Movement", "Sensors"]
 workId: "phantom-lines-work"
+coverImage: "../images/blog_thumb_img/phantom-lines-work-thumb.jpeg"
 excerpt: "Sensing the unseen. The idea for this  physical-analogue data device prototype was creating a hand that can detect the virtual world"
 ---
 

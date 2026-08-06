@@ -89,24 +89,3 @@ export default function Blog() {
   );
 }
 
-function BlogGraphic({ id }) {
-  const stroke = '#C8C4BC';
-  const accent = '#1A1A1A';
-
-  return (
-    <svg viewBox="0 0 220 180" className="w-48 h-auto" aria-hidden="true">
-      {/* open book / page metaphor */}
-      <line x1="110" y1="20" x2="110" y2="160" stroke={stroke} strokeWidth="0.5" />
-      {/* left page lines */}
-      {[40,55,70,85,100,115,130].map((y,i) => (
-        <line key={`l${i}`} x1="20" y1={y} x2={95 - (i % 3)*8} y2={y} stroke={stroke} strokeWidth="0.4" opacity={0.6 + i*0.05} />
-      ))}
-      {/* right page lines */}
-      {[40,55,70,85,100,115,130].map((y,i) => (
-        <line key={`r${i}`} x1="125" y1={y} x2={200 - (i % 2)*12} y2={y} stroke={stroke} strokeWidth="0.4" opacity={0.6 + i*0.05} />
-      ))}
-      {/* accent mark */}
-      <rect x="20" y="35" width="28" height="1.5" fill={accent} opacity="0.7" />
-    </svg>
-  );
-}
