@@ -11,28 +11,14 @@ function Reveal({ children, delay = 0, className = '' }) {
 
 export default function Installations() {
   // Filter to show only installations/works (those with an id field)
-  const installations = works.filter(w => w.id && w.id.trim() !== '');
+  const installations = works
+  .filter(w => w.id && w.id.trim() !== '')
+  .sort((a,b) => new Date(b.date) - new Date(a.date));
 
   return (
     <div className="pt-16 bg-cream-100 min-h-screen">
 
       {/* Header */}
-      {/* <div className="px-10 md:px-16 lg:px-20 py-20 border-b border-cream-400/60 grid grid-cols-1 md:grid-cols-2 gap-12">
-        <Reveal>
-       
-          <h1 className="font-serif text-5xl md:text-6xl font-normal text-ink leading-tight">
-            Sensor-driven<br /><em>Environments</em>
-          </h1>
-        </Reveal>
-        <Reveal delay={150} className="flex items-end">
-          <p className="font-sans text-base text-stone-warm leading-relaxed">
-            Works built around capturing data from the surrounding - unaltered and raw.
-            Outputs are physical, tangible: visualizing the integration of simpler things weaved into an interconnected system.
-            Scluptures you can touch, experience embodied movement and interact with it at free will. 
-          </p>
-        </Reveal>
-      </div> */}
-
       <div className="px-10 md:px-20 py-28 border-b border-cream-400/60">
 
         <p className="label mb-6">
@@ -108,7 +94,8 @@ return (
         {/* Number */}
         <div className="hidden md:flex md:col-span-1 justify-center">
           <span className="font-serif text-[7rem] lg:text-[6rem] leading-none text-cream-300 select-none">
-            {works.num}
+          
+            {String(index + 1).padStart(2, "0")}
           </span>
         </div>
 

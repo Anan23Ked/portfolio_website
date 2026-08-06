@@ -45,7 +45,7 @@ export const works = [
     hasPhotos: false,
     hasSketches: false,
     num: "02",
-    coverImage: "/img/blog1.png",
+    coverImage: "/img/blog/phantom-lines-blog-cover.jpg",
   },
 
   {
@@ -69,33 +69,9 @@ export const works = [
     hasPhotos: false,
     hasSketches: false,
     num: "03",
-    coverImage: "/img/blog1.png",
+    coverImage: "/img/blog/pyramid-of-elements-blog-cover.jpg",
   },
 
-
-  {
-    id: "twin-piano-work",
-    title: "Twin Piano",
-    year: "2026",
-    location: "",
-    duration: "",
-    status: "",
-    technology: ["Solenoid plunger", "Hall Effect Sensor"],
-    output: "Synchronour paired pianos that mimic each other's movements, creating a duet of sound and motion.",
-    description: "Two identical pianos are connected in such a way that they play in perfect synchronization, creating a mesmerizing duet of sound and motion.",
-    longDescription: "The Twin Piano installation features two identical pianos that are mechanically linked to play in perfect synchronization. When one piano is played, the other responds in real-time, creating a harmonious duet of sound and motion.",
-    subtitle: "On synchrononous automatic playing piano",
-    date: "2026-03-24",
-    readTime: "8 min",
-    tags: ["Sound","Movement","Mechanical"],
-    workId: "twin-piano-work",
-    excerpt: "Imagine a piano being played by itself, the experience pof eatching the key move and play music notes on its own!",
-    writingId: "twin-piano-blog",
-    hasPhotos: false,
-    hasSketches: false,
-    num: "04",
-    coverImage: "/img/blog1.png",
-  },
 
   {
     id: "movements-work",
@@ -109,7 +85,7 @@ export const works = [
     description: "An arts-led kinetic data physicalization display peice of how people navigate and move around in the built environment. Movements is a non-invasive visitor presence and motion representation mapped to the exact position of them in the space where they exist. Changing how we perceive information about the spaces we build.",
     longDescription: "",
     subtitle: "On reflecting one's facial expressions.",
-    date: "2026-04-27",
+    date: "2026-07-16",
     readTime: "8 min",
     tags: ["Mechanics","kinetics","Data Physicalization"],
     workId: "movements-work",

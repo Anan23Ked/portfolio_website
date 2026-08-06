@@ -26,6 +26,7 @@ const expectedKeys = [
   "tags",
   "workId",
   "excerpt",
+  'coverImage',
   // Shared keys
   "writingId",
   "hasPhotos",
@@ -153,6 +154,7 @@ const writingsCode = newWritings
     hasPhotos: ${formatValue(writing.hasPhotos)},
     hasSketches: ${formatValue(writing.hasSketches)},
     num: ${formatValue(writing.num)},
+    coverImage: ${formatValue(writing.coverImage)},
   },`
   )
   .join("\n");
