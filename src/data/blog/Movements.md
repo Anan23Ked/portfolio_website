@@ -7,6 +7,7 @@ readTime: "8 min"
 tags: ["Servos", "Movement", "Camera"]
 workId: "movements-work"
 coverImage: "../images/works_img/hehe.jpeg"
+coverImageHome: "../images/works_img/movements-main.jpeg"
 excerpt: "Mimicking the way people show expresions on their fce. A puppet that moves its facial features to reflect what it sees."
 ---
 

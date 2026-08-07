@@ -49,15 +49,15 @@ const posts = files.map((file) => {
 
   // Ensure coverImage path is correct and schedule processing
   // We'll collect async image tasks and run them after building posts
-  if (attributes.coverImage) {
-    const imgName = path.basename(attributes.coverImage);
+  if (attributes.coverImage || attributes.coverImageHome) {
+    const imgName = path.basename(attributes.coverImage || attributes.coverImageHome);
     const markdownDir = path.dirname(filePath);
     // possible locations for source images
     const candidates = [
       path.join(contentBlogImgDir, imgName),
       path.join(process.cwd(), './src/data/images', imgName),
-      path.join(markdownDir, attributes.coverImage),
-      path.join(process.cwd(), attributes.coverImage || ''),
+      path.join(markdownDir, attributes.coverImage || attributes.coverImageHome),
+      path.join(process.cwd(), attributes.coverImage || attributes.coverImageHome,''),
     ];
     let srcImgPath = candidates.find(p => p && fs.existsSync(p));
     if (srcImgPath) {
@@ -66,6 +66,7 @@ const posts = files.map((file) => {
       imageTasks.push(processImage(srcImgPath, publicBlogImgDir, imageId));
       // set canonical URLs for runtime
       attributes.coverImage = `/img/blog/${imageId}-cover.jpg`;
+      attributes.coverImageHome = `/img/blog/${imageId}-coverHome.jpg`;
       attributes.thumb = `/img/blog/${imageId}-thumb.jpg`;
     } else {
       console.warn(`Could not find cover image for ${file}: ${attributes.coverImage}`);

@@ -38,7 +38,7 @@ export default function BlogPost() {
         <Reveal key={id}>
           <div className="flex gap-2 flex-wrap mb-8">
             {post.tags.map(t => (
-              <span key={t} className="label px-2 py-0.5 border border-cream-400/60 text-stone-muted">{t}</span>
+              <span key={t} className="label px-2 py-0.5 border border-cream-400/60 bg-[#F8F3D6] text-ink">{t}</span>
             ))}
           </div>
           <h1 className="font-serif text-4xl md:text-5xl text-ink font-normal leading-tight mb-3">

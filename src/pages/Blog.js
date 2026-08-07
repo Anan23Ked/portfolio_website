@@ -67,9 +67,9 @@ export default function Blog() {
                   </h3>
                   <p className="font-sans text-sm text-stone-muted mb-3 italic">{post.subtitle}</p>
                   <p className="font-sans text-sm text-stone-warm leading-relaxed mb-4 max-w-xl">{post.excerpt}</p>
-                  <div className="flex gap-2 flex-wrap">
+                  <div className="flex gap-2 flex-wrap ">
                     {post.tags.map(t => (
-                      <span key={t} className="label px-2 py-0.5 border border-cream-400/60 text-stone-muted">{t}</span>
+                      <span key={t} className="label px-2 py-0.5 border border-cream-400/60 bg-[#F8F3D6] text-ink">{t}</span>
                     ))}
                   </div>
                   {linkedInstallation && (

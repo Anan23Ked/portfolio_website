@@ -95,6 +95,7 @@ export const works = [
     hasSketches: false,
     num: "05",
     coverImage: "/img/works/movements-work-cover.jpg",
+    coverImageHome: "../images/works_img/movements-main.jpeg"
   },
 
   {

@@ -18,7 +18,7 @@ export default function About() {
     <div className="pt-16">
 
       {/* Header */}
-      <div className="border-b border-cream-400/60 min-h-[55vh] flex items-center justify-center px-10 md:px-16 lg:px-20 py-20">
+      <div className="border-b border-cream-400/60 min-h-[55vh] flex items-center justify-center px-10 md:px-16 lg:px-20 py-20  bg-gradient-to-b from-[#FFFBEA] via-[#F8F3D6] to-[#FFFDF5]">
         <div className="max-w-xl text-center">
           <Reveal>
             <h1 className="font-serif text-5xl md:text-6xl font-normal text-ink leading-tight mb-6">
@@ -75,7 +75,7 @@ export default function About() {
         </Reveal>
       </div> */}
 
-      <div className="relative border-b border-cream-400/60 overflow-hidden">
+      <div className="relative border-b border-cream-400/60 overflow-hidden bg-gradient-to-b from-[#FFFDF5] via-[#FCFAF2] to-[#F7F4EF]">
         <Reveal>
 
 
@@ -212,7 +212,7 @@ export default function About() {
             {/* Title */}
             <div className="absolute left-1/2 -translate-x-1/2 top-0 text-center">
             
-              <h2 className="font-serif text-5xl text-ink">
+              <h2 className="font-serif text-5xl text-ink bg-[#F8F3D6] px-10 py-2 inline-block">
                 Anatomy of my Practice
               </h2>
             </div>
@@ -222,7 +222,7 @@ export default function About() {
               className="absolute inset-0 w-full h-full pointer-events-none"
               viewBox="0 0 1200 850"
             >
-              <g stroke="#922626" strokeWidth="1.5"
+              <g stroke="#927926" strokeWidth="1.5"
                 strokeLinecap="round"
                 strokeDasharray="10 5" fill="none">
 
@@ -247,10 +247,10 @@ export default function About() {
                 
                       " />
                 {/* tiny circles */}
-                <circle cx="600" cy="220" r="4" fill="#c9b8a5" />
-                <circle cx="600" cy="320" r="4" fill="#c9b8a5" />
-                <circle cx="600" cy="430" r="4" fill="#c9b8a5" />
-                <circle cx="600" cy="520" r="4" fill="#c9b8a5" />
+                <circle cx="600" cy="220" r="4" fill="#bd3416" />
+                <circle cx="600" cy="320" r="4" fill="#bd3416" />
+                <circle cx="600" cy="430" r="4" fill="#bd3416" />
+                <circle cx="600" cy="520" r="4" fill="#bd3416" />
 
               </g>
             </svg>
@@ -326,7 +326,7 @@ export default function About() {
 
               {/* <div className="w-3 h-3 rounded-full bg-ink mx-auto mb-4"/> */}
 
-              <p className="font-serif italic text-2xl text-ink">
+              <p className="font-serif italic text-2xl text-[#bd3416]">
                 Curiosity
               </p>
 
@@ -363,10 +363,10 @@ export default function About() {
 
 
       {/* Contact */}
-      <div className="px-10 md:px-16 lg:px-20 py-20 bg-cream-200">
+      {/* <div className="px-10 md:px-16 lg:px-20 py-20 bg-[#f5f3eb]">
         <Reveal className="max-w-xl">
           <p className="label mb-6">Get in touch</p>
-          <p className="font-serif text-2xl text-ink font-normal mb-8 leading-relaxed">
+          <p className="font-serif text-2xl text-[#ebc113] font-normal mb-8 leading-relaxed">
             Open to commissions, exhibitions, residencies, and collaboration.
           </p>
           <div className="flex flex-col gap-3">
@@ -378,7 +378,36 @@ export default function About() {
             </a>
           </div>
         </Reveal>
-      </div>
+      </div> */}
+
+      <div className="relative overflow-hidden px-10 md:px-16 lg:px-20 py-20 bg-[#F8F5EE]">
+  {/* Subtle warm glow */}
+  <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(201,162,39,0.08),transparent_55%)] pointer-events-none" />
+
+  <Reveal className="relative max-w-xl">
+    <p className="label mb-6 text-stone-500">Get in touch</p>
+
+    <p className="font-serif text-2xl md:text-3xl text-[#C9A227] font-normal mb-8 leading-relaxed">
+      Open to commissions, exhibitions, residencies, and collaboration.
+    </p>
+
+    <div className="flex flex-col gap-3">
+      <a
+        href="mailto:kedlayaananya@gmail.com"
+        className="label border-b border-[#1E1E1E] text-[#1E1E1E] pb-0.5 hover:text-[#C9A227] hover:border-[#C9A227] transition-all duration-300 w-fit"
+      >
+        kedlayaananya@gmail.com →
+      </a>
+
+      <a
+        href="https://ananyakedlaya.com"
+        className="label text-stone-500 hover:text-[#C9A227] transition-colors duration-300 w-fit"
+      >
+        ananyakedlaya.com
+      </a>
+    </div>
+  </Reveal>
+</div>
 
     </div>
   );

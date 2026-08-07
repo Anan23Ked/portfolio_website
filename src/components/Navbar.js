@@ -29,14 +29,14 @@ export default function Navbar() {
         flex items-center justify-between h-16
         transition-all duration-300
         ${scrolled
-          ? 'bg-cream-100/95 backdrop-blur-sm border-b border-cream-400/60'
-          : 'bg-transparent'
+          ? 'bg-[#FFFBEA]/95 backdrop-blur-sm border-b border-cream-400/60'
+          : 'bg-[#FFFBEA] backdrop-blur-0 border-b border-cream-400/60'
         }
       `}
     >
       <Link
         to="/"
-        className="font-serif text-[15px] tracking-wide hover:opacity-70 transition-opacity text-ink"
+        className="font-serif text-[20px] tracking-wide hover:opacity-70 transition-opacity text-ink"
       >
         Ananya Kedlaya
       </Link>
@@ -49,7 +49,7 @@ export default function Navbar() {
             className={
               `label transition-colors duration-200 ${isLinkActive(to)
                 ? 'text-ink after:block after:h-px after:w-full after:bg-ink after:mt-1'
-                : 'text-stone-muted hover:text-ink'}`
+                : 'text-[#8B8000] hover:text-ink'}`
             }
           >
             {label}

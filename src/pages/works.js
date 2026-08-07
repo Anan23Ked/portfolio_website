@@ -47,9 +47,9 @@ export default function Installations() {
       </div>
 
       {/* How it works */}
-      <div className="border-t border-cream-400/60 px-10 md:px-16 lg:px-20 py-20">
+      <div className="border-t border-cream-400/60 px-10 md:px-16 lg:px-20 py-20 ">
         <Reveal><p className="label text-stone-muted mb-12">How each work is made</p></Reveal>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-px bg-cream-50 border border-cream-400/60">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-px bg-[#F8F3D6] shadow-[0_0_80px_rgba(255,220,120,0.48)] border border-cream-400/60">
           {[
             { step: '01', title: 'Sense', body: 'Gather data from spaces and body- from things and people, from product and processes.' },
             { step: '02', title: 'Communicate', body: 'Raw sensor data is mapped in real time to visual, sonic, or structural parameters through custom algorithms.' },
@@ -70,7 +70,7 @@ export default function Installations() {
       <div className="border-t border-cream-400/60 px-10 md:px-16 lg:px-20 py-16 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
         <p className="font-serif text-2xl text-ink font-normal">Interested in commissioning a work?</p>
         <a href="mailto:kedlayaananya@gmail.com"
-          className="label border border-stone-muted text-stone-warm px-6 py-3 hover:bg-cream-50 transition-colors">
+          className="label border border-stone-muted bg-[#F8F3D6] text-ink px-6 py-3 hover:bg-cream-50 transition-colors">
           Get in touch →
         </a>
       </div>
@@ -93,7 +93,7 @@ return (
 
         {/* Number */}
         <div className="hidden md:flex md:col-span-1 justify-center">
-          <span className="font-serif text-[7rem] lg:text-[6rem] leading-none text-cream-300 select-none">
+          <span className="font-serif text-[7rem] lg:text-[6rem] leading-none text-[#e0bf58] select-none">
           
             {String(index + 1).padStart(2, "0")}
           </span>
@@ -123,7 +123,7 @@ return (
               {works.technology.map(t => (
                 <span
                   key={t}
-                  className="label border border-cream-400/60 px-2 py-1"
+                  className="label border border-cream-400/60 px-2 py-1 bg-[#F8F3D6] text-ink"
                 >
                   {t}
                 </span>
