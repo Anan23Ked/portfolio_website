@@ -10,8 +10,7 @@ dist/
 
 public/*
 public/blog*
-src/data/images/*
-src/data/blog/*
+
 
 # Environment variables
 .env
