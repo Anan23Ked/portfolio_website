@@ -7,11 +7,13 @@ const { marked } = require("marked");
 const contentDir = path.join(process.cwd(), "./src/data/blog");
 const contentWorkImgDir = path.join(process.cwd(), "./src/data/images/works_img");
 const contentBlogImgDir = path.join(process.cwd(), "./src/data/images/blog_thumb_img");
+const contentHomeCoverImgDir = path.join(process.cwd(), "./src/data/images/cover.png");
 
 const publicDir = path.join(process.cwd(), "public");
 const publicWorkImgDir = path.join(publicDir, "img/works");
 const publicBlogImgDir = path.join(publicDir, "img/blog");
 const blogPublicDir = path.join(publicDir, "blog");
+const coverPublicDir = path.join(publicDir, "img/cover");
 
 // Ensure directories exist
 if (!fs.existsSync(blogPublicDir)) {
@@ -25,9 +27,30 @@ if (!fs.existsSync(publicBlogImgDir)) {
   fs.mkdirSync(publicBlogImgDir, { recursive: true });
 }
 
+if (!fs.existsSync(publicBlogImgDir)) {
+  fs.mkdirSync(publicBlogImgDir, { recursive: true });
+}
+if (!fs.existsSync(coverPublicDir)) {
+  fs.mkdirSync(coverPublicDir, { recursive: true });
+}
 // Image processing task list and processed-work tracker
 const imageTasks = [];
 const processedWorkIds = new Set();
+
+// Process home page cover image
+const coverImageTasks = [];
+
+if (fs.existsSync(contentHomeCoverImgDir)) {
+  coverImageTasks.push(
+    sharp(contentHomeCoverImgDir)
+      .rotate()
+      .resize(1200)
+      .jpeg({ quality: 90 })
+      .toFile(path.join(coverPublicDir, "cover.jpg"))
+  );
+} else {
+  console.warn(`Could not find home cover image: ${contentHomeCoverImgDir}`);
+}
 
 
 const files = fs.readdirSync(contentDir).filter(file => file.endsWith('.md'));
@@ -104,7 +127,7 @@ const posts = files.map((file) => {
 posts.sort((a, b) => new Date(b.date) - new Date(a.date));
 
 // wait for image processing tasks, then write posts.json
-Promise.all(imageTasks)
+Promise.all([...imageTasks, ...coverImageTasks])
   .then(() => {
     fs.writeFileSync(
       path.join(publicDir, "posts.json"),

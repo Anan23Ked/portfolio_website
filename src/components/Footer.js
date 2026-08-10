@@ -1,5 +1,3 @@
-import { Link } from 'react-router-dom';
-
 const socials = [
   { label: 'Instagram', href: 'https://www.instagram.com/coloured_ink/' },
   { label: 'GitHub', href: 'https://github.com/Anan23Ked' },

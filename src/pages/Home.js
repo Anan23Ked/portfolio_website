@@ -1,6 +1,4 @@
 import { Link } from 'react-router-dom';
-import SensorArt from '../components/SensorArt';
-import InstallationGraphic from '../components/InstallationGraphic';
 import useReveal from '../components/useReveal';
 import { works } from '../data/works';
 import { usePosts } from '../hooks/usePosts';
@@ -26,7 +24,7 @@ function RevealBlock({ children, className = '', delay = 0 }) {
 }
 
 export default function Home() {
-  const { posts, loading, error } = usePosts();
+  const { posts } = usePosts();
   const HARDCODED_LATEST_POST_ID = 'the-self-portrait-of-an-AI-blog';
 
   const latestPost = posts?.find(
@@ -70,7 +68,7 @@ export default function Home() {
 
         <img
           src={coverImage}
-          alt="Cover image"
+          alt="Cover artwork"
           className="w-full h-full object-contain"
         />
       </section>

@@ -15,6 +15,7 @@
     "react-router-dom": "^6.22.0",
     "react-scripts": "5.0.1",
     "rehype-raw": "^7.0.0",
+    "serve": "^14.2.6",
     "web-vitals": "^2.1.4"
   },
   "devDependencies": {
@@ -26,11 +27,10 @@
   },
   "scripts": {
     "generate:posts": "node scripts/generatePosts.js",
-    "convert:sketches": "node scripts/convertSketchesToPNG.js",
     "sync:writings": "node scripts/syncWritings.js",
     "sync:installations": "node scripts/syncInstallations.js",
-    "prebuild": "npm run generate:posts && npm run convert:sketches && npm run sync:writings && npm run sync:installations",
-    "prestart": "npm run generate:posts && npm run convert:sketches && npm run sync:writings && npm run sync:installations",
+    "prebuild": "npm run generate:posts && npm run sync:writings && npm run sync:installations",
+    "prestart": "npm run generate:posts && npm run sync:writings && npm run sync:installations",
     "start": "react-scripts start",
     "build": "react-scripts build",
     "test": "react-scripts test",

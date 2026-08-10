@@ -27,9 +27,6 @@ export default function Blog() {
     return <div className="pt-32 px-20 text-stone-muted">No posts found.</div>;
   }
 
-  const featured = writings[0];
-  const rest = writings.slice(1);
-
   return (
     <div className="pt-16">
 
