@@ -1,3 +1,5 @@
+// Installations page - lists all works with an id field (i.e. those that have a dedicated page)
+
 import { Link } from 'react-router-dom';
 import useReveal from '../components/useReveal';
 import { works } from '../data/works';
