@@ -11,5 +11,61 @@ coverImageHome: "../images/works_img/movements-main.jpeg"
 excerpt: "Mimicking the way people show expresions on their fce. A puppet that moves its facial features to reflect what it sees."
 ---
 
+What if we could see the patterns we make when we walk around in a space? 
+ 
+This kinetic installation explores how people walk and navigate their way inside a space, making it interactive yet rooted at the concept of physicalizing data that helps us make sense of ourselves and our environment. 
 
-and it goes like this hhshedefndewd
+ 
+
+But why stop at numbers alone? 
+
+Make data intuitive 
+
+make it fun,  
+
+make it welcoming, 
+
+and make the invisible, visible. 
+
+ 
+
+I believe that we are art. 
+And we do things that are artful unconsciously, yet that is not visible for us, as participants and viewers embodied within the same form. So, what can I contribute to this space that changes how we perceive ourselves and the space we exist in?  
+
+Show people how they themselves carry beauty in the way they simply exist? 
+
+ 
+
+Movements was inspired by so many different concepts and practices. From technology, mechanics, data to art, interactivity, and human behaviour. The idea was to bridge the gap between everyday human movement as a form of data and show how people respond to spaces while occupying it. The relationship between people and spaces unfolded as a physical response that is not static.  
+
+ 
+
+So what does Movements do? 
+
+The work responds to how people navigate and move around inside a space by assessing the location of the person with respect to the room and convert the values into specific (x,y) coordinates that triggers a kinetic installation of “tiles” that tilt at the presence of a person, indicating the 3-dimensional spatial positioning of a room onto a vertical surface. Each tile represents a certain square meter of area on the floor and is activated when someone traverses through it.  
+
+Ultimately, leaving a trail of the paths that people have covered inside the space, which, reveals a lot about the people and their preferences to thread within the built environment. 
+
+ 
+
+The Art 
+
+Kinetic installation is an expression within installation art, where dynamic motion sits as the core element, transforming over time and creating an evolving relationship between the artwork, its surroundings and the viewer. Here, visitors naturally become part of the artwork through their presence and movement, without bearing the cognitive load of deliberately interacting with the piece. Their actions nevertheless influence the artwork, creating a reciprocal relationship between the viewer and the installation. In this way, the work engages both active and passive participants, allowing the relationship between people d their actions to emerge naturally through their presence and movement within the space.  
+
+ 
+
+The Tech 
+
+Technology is the input connectivity layer to produce the output one sees. Rooted in transforming complex sensing architecture into simple, privacy preserving, low-cost system, this approach became a technical principle that I consistently abided by throughout the development of the installation. Threading along system constrains to deploy this module within temporary exhibition setups, where infrastructure needs to remain flexible, portable and cost-effective due to changing nature of these spaces and their layouts.  
+
+The system brings together computer vision, spatial tracking, detection model and seamless wireless communication into Single Board Computer to create a distributed sensing and response system. Making the tech and hardware almost invisible to the visitors, while quietly translating activity into visible interactive experience.  
+
+ 
+
+The Data 
+
+Behind the art, the tech, and all the hardware sits what constitutes for a single unit of change, shaped from gathering raw, unprocessed and multi-dimensional structure to a refined shape that feeds the system reliably, smoothened through various sorting and refining code to meet an outcome that is essential.  
+
+ 
+
+ 
