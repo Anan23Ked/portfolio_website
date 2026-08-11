@@ -8,9 +8,6 @@ yarn-error.log*
 build/
 dist/
 
-public/*
-public/blog*
-
 
 # Environment variables
 .env
