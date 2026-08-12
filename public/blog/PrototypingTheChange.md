@@ -33,7 +33,7 @@ When I think about the environment, I associate it with the four classical eleme
 
 <div style="display: flex; align-items: center; gap: 20px;">
 <div style="flex: 1; display: flex; justify-content: center; align-items: center;">
-<img src="https://ak-portfolio-s3-bucket.s3.eu-west-2.amazonaws.com/blog/PrototypingTheChange/Gemini_Generated_Image_kf3b9gkf3b9gkf3b+(1).png" alt="Elements" style="max-width: 100%; height: auto;" />
+<img src="../images/blog_images/Pyramid-of-elements/elements.png" alt="Elements" style="max-width: 100%; height: auto;" />
 </div>
 <div style="flex: 1;">
 Combine an object with a suitable software program and you get a device that can follow orders and generate results. Add a network for remote communication — removing the need to be physically present — and you get a "smart" device that senses, decides, and reports. Algorithms allow devices to make decisions and communicate results across the world, creating dynamic experiences that make life easier.

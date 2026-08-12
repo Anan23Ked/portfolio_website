@@ -7,11 +7,13 @@ const { marked } = require("marked");
 const contentDir = path.join(process.cwd(), "./src/data/blog");
 const contentWorkImgDir = path.join(process.cwd(), "./src/data/images/works_img");
 const contentBlogImgDir = path.join(process.cwd(), "./src/data/images/blog_thumb_img");
+const contentBlogLocalImgDir = path.join(process.cwd(), "./src/data/images/blog_images");
 const contentHomeCoverImgDir = path.join(process.cwd(), "./src/data/images/cover.png");
 
 const publicDir = path.join(process.cwd(), "public");
 const publicWorkImgDir = path.join(publicDir, "img/works");
 const publicBlogImgDir = path.join(publicDir, "img/blog");
+const publicBlogLocalImgDir = path.join(publicDir, "img/blog_images");
 const blogPublicDir = path.join(publicDir, "blog");
 const coverPublicDir = path.join(publicDir, "img/cover");
 
@@ -27,9 +29,10 @@ if (!fs.existsSync(publicBlogImgDir)) {
   fs.mkdirSync(publicBlogImgDir, { recursive: true });
 }
 
-if (!fs.existsSync(publicBlogImgDir)) {
-  fs.mkdirSync(publicBlogImgDir, { recursive: true });
+if (!fs.existsSync(publicBlogLocalImgDir)) {
+  fs.mkdirSync(publicBlogLocalImgDir, { recursive: true });
 }
+
 if (!fs.existsSync(coverPublicDir)) {
   fs.mkdirSync(coverPublicDir, { recursive: true });
 }
@@ -116,12 +119,16 @@ const posts = files.map((file) => {
     }
   }
 
+  const normalizedBody = rewriteBlogImagePaths(body.trim());
+
   return {
     slug: file.replace(".md", ""),
     ...attributes,
-    body: marked(body.trim()),
+    body: marked(normalizedBody),
   };
 });
+
+copyBlogImageAssets();
 
 // sort newest first
 posts.sort((a, b) => new Date(b.date) - new Date(a.date));
@@ -152,4 +159,34 @@ async function processImage(srcPath, outDir, id) {
   await sharp(srcPath).rotate().resize(1200).jpeg({ quality: 90 }).toFile(`${outDir}/${id}-cover.jpg`);
   await sharp(srcPath).resize(800).jpeg({ quality: 90 }).toFile(`${outDir}/${id}-800.jpg`);
   await sharp(srcPath).resize(320).jpeg({ quality: 80 }).toFile(`${outDir}/${id}-thumb.jpg`);
+}
+
+function rewriteBlogImagePaths(markdown) {
+  return markdown
+    .replace(/(<img[^>]*src=(['"]))(\.\.\/images\/blog_images\/)([^'"\s>]+)(['"][^>]*>)/g,
+      (match, prefix, _src, srcPath, rest, suffix) => `${prefix}/img/blog_images/${rest}${suffix}`)
+    .replace(/(!\[[^\]]*\]\()(\.\.\/images\/blog_images\/)([^\)\s]+)(\))/g,
+      (match, prefix, _src, rest, suffix) => `${prefix}/img/blog_images/${rest}${suffix}`);
+}
+
+function copyBlogImageAssets() {
+  if (!fs.existsSync(contentBlogLocalImgDir)) {
+    return;
+  }
+
+  const copyRecursive = (srcDir, destDir) => {
+    const entries = fs.readdirSync(srcDir, { withFileTypes: true });
+    for (const entry of entries) {
+      const srcPath = path.join(srcDir, entry.name);
+      const destPath = path.join(destDir, entry.name);
+      if (entry.isDirectory()) {
+        fs.mkdirSync(destPath, { recursive: true });
+        copyRecursive(srcPath, destPath);
+      } else if (entry.isFile()) {
+        fs.copyFileSync(srcPath, destPath);
+      }
+    }
+  };
+
+  copyRecursive(contentBlogLocalImgDir, publicBlogLocalImgDir);
 }

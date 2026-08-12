@@ -147,21 +147,23 @@ return (
         {/* Graphic */}
         <div className="md:col-span-4">
 
-          <Link
-            to={`/installations/${works.id}`}
+          {/* <Link
+            // to={`/installations/${works.id}`}
+            //  to={`/installations/${works.id}`}
+             to={`/blog/${works.id}`}
             className="group block"
-          >
+          > */}
             <div className="aspect-square border border-cream-400/60 flex items-center justify-center hover:bg-cream-200/30 transition-colors">
 
               {/* <img src={`./data/images/${works.id}.jpeg`} alt={works.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-200" />   */}
               <img src={works.coverImage } alt={works.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-200" />
             </div>
 
-            <p className="label mt-4 text-center group-hover:opacity-60 transition-opacity">
+            {/* <p className="label mt-4 text-center group-hover:opacity-60 transition-opacity">
               View work
-            </p>
+            </p> */}
 
-          </Link>
+          {/* </Link> */}
 
         </div>
 

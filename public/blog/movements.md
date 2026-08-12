@@ -1,21 +1,27 @@
 ---
 id: "Movements-blog"
 title: "Movements"
-subtitle: "On reflecting one's facial expressions."
+subtitle: "On seeing patterns made by people's paths"
 date: "2026-07-16"
 readTime: "8 min"
 tags: ["Servos", "Movement", "Camera"]
 workId: "movements-work"
 coverImage: "../images/works_img/hehe.jpeg"
 coverImageHome: "../images/works_img/movements-main.jpeg"
-excerpt: "Mimicking the way people show expresions on their fce. A puppet that moves its facial features to reflect what it sees."
+excerpt: What if we could see the patterns we make when we walk around in a space"
 ---
 
-What if we could see the patterns we make when we walk around in a space? 
+### What if we could see the patterns we make when we walk around in a space? 
  
 This kinetic installation explores how people walk and navigate their way inside a space, making it interactive yet rooted at the concept of physicalizing data that helps us make sense of ourselves and our environment. 
 
- 
+<iframe
+  src="https://www.youtube.com/embed/4x7sl4iV2QA"
+  title="YouTube video"
+  frameborder="0"
+  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+  allowfullscreen
+></iframe>
 
 But why stop at numbers alone? 
 
@@ -40,7 +46,7 @@ Movements was inspired by so many different concepts and practices. From technol
 
  
 
-So what does Movements do? 
+## So what does Movements do? 
 
 The work responds to how people navigate and move around inside a space by assessing the location of the person with respect to the room and convert the values into specific (x,y) coordinates that triggers a kinetic installation of “tiles” that tilt at the presence of a person, indicating the 3-dimensional spatial positioning of a room onto a vertical surface. Each tile represents a certain square meter of area on the floor and is activated when someone traverses through it.  
 
@@ -48,13 +54,14 @@ Ultimately, leaving a trail of the paths that people have covered inside the spa
 
  
 
-The Art 
+## The Art 
 
 Kinetic installation is an expression within installation art, where dynamic motion sits as the core element, transforming over time and creating an evolving relationship between the artwork, its surroundings and the viewer. Here, visitors naturally become part of the artwork through their presence and movement, without bearing the cognitive load of deliberately interacting with the piece. Their actions nevertheless influence the artwork, creating a reciprocal relationship between the viewer and the installation. In this way, the work engages both active and passive participants, allowing the relationship between people d their actions to emerge naturally through their presence and movement within the space.  
+ <div style=" display: flex; justify-content: center; align-items: center;">
+<img src="../images/blog_images/movements/tile.png" alt="Tile" style="max-width: 100%; height: auto;" />
+</div>
 
- 
-
-The Tech 
+## The Tech 
 
 Technology is the input connectivity layer to produce the output one sees. Rooted in transforming complex sensing architecture into simple, privacy preserving, low-cost system, this approach became a technical principle that I consistently abided by throughout the development of the installation. Threading along system constrains to deploy this module within temporary exhibition setups, where infrastructure needs to remain flexible, portable and cost-effective due to changing nature of these spaces and their layouts.  
 
@@ -62,7 +69,7 @@ The system brings together computer vision, spatial tracking, detection model an
 
  
 
-The Data 
+## The Data 
 
 Behind the art, the tech, and all the hardware sits what constitutes for a single unit of change, shaped from gathering raw, unprocessed and multi-dimensional structure to a refined shape that feeds the system reliably, smoothened through various sorting and refining code to meet an outcome that is essential.  
 

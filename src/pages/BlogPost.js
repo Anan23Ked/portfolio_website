@@ -70,30 +70,7 @@ export default function BlogPost() {
 
         {/* Sidebar */}
         <div className="px-10 py-16 flex flex-col gap-10">
-          {linkedWork && (
-            <Reveal key={id}>
-              <p className="label mb-4">Related work</p>
-              <Link to={`/works/${linkedWork.id}`}
-                className="group block border border-cream-400/60 hover:border-ink transition-colors duration-200">
-                <div className="bg-ink aspect-video overflow-hidden">
-                  {/* inline mini graphic */}
-                  {(() => {
-                    const thumbSrc = post.coverImage && post.coverImage.startsWith('/')
-                      ? post.coverImage
-                      : '/img/blog1.png';
-                    return <img src={thumbSrc} alt={linkedWork.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-200" />;
-                  })()}
-                </div>
-                <div className="p-4">
-                  <p className="label text-stone-muted mb-1">{linkedWork.num}</p>
-                  <p className="font-serif text-sm text-ink group-hover:opacity-70 transition-opacity">
-                    {linkedWork.title}
-                  </p>
-                  <p className="label text-stone-muted mt-1">{linkedWork.year}</p>
-                </div>
-              </Link>
-            </Reveal>
-          )}
+          {/*  */}
 
           <Reveal key={id} delay={100}>
             <p className="label mb-4">More posts</p>
