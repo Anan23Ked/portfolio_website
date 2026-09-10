@@ -10,18 +10,20 @@ coverImage: "../images/works_img/hehe.jpeg"
 coverImageHome: "../images/works_img/movements-main.jpeg"
 excerpt: What if we could see the patterns we make when we walk around in a space"
 ---
-
+Project Link: [Github](https://github.com/Anan23Ked/movements)
 ### What if we could see the patterns we make when we walk around in a space? 
  
 This kinetic installation explores how people walk and navigate their way inside a space, making it interactive yet rooted at the concept of physicalizing data that helps us make sense of ourselves and our environment. 
 
-<iframe
-  src="https://www.youtube.com/embed/4x7sl4iV2QA"
-  title="YouTube video"
-  frameborder="0"
-  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-  allowfullscreen
-></iframe>
+<div class="responsive-iframe">
+  <iframe
+    src="https://www.youtube.com/embed/4x7sl4iV2QA"
+    title="YouTube video"
+    frameborder="0"
+    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+    allowfullscreen
+  ></iframe>
+</div>
 
 But why stop at numbers alone? 
 

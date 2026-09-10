@@ -10,6 +10,7 @@ coverImage: "../images/works_img/expression.jpg"
 excerpt: "Mimicking the way people show expresions on their fce. A puppet that moves its facial features to reflect what it sees."
 ---
 
+Project Link: [Github](https://github.com/Anan23Ked/Facial_expression_detection_Raspberry_Pi)
 
 <div style="font-size: 1.3em; margin-bottom: 20px; font-weight: semi-bold;">What is it to be human?</div>
 <div style="font-size: 1.3em; margin-bottom: 20px; font-weight: semi-bold;">To learn and act like one,</div>  If an entity is trying to become one with
@@ -22,6 +23,10 @@ The idea is to track how and where all do human express how they feel and how it
 different context.
 This is done by using a Raspberry Pi Camera along with processing the live stream of the
 camera using a Raspberry Pi.
+
+<div class="responsive-iframe">
+  <iframe src="https://www.youtube.com/embed/7TJ29l-0jyE" title="Expressions" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+</div>
 
 The project is a live facial expression recognition system developed using Machine Learning
 model in real time camera stream. The model was developed and deployed on the Raspberry
@@ -40,8 +45,9 @@ looking at a familiar looking face reflecting the emotions that the viewer is po
 Having this as a piece in galleries or places with visitors, like front/seating areas of a
 company, museum would be a refined place to demonstrate both technology and creativity in
 a single place
- 
+
 ## Technology Used
+
 a. The model was trained locally and built on a 16GB RAM Mac Air notebook using Visual
 Studio Code.
 b. TensorFlow library used to develop the model from scratch, iterating over parameters and
@@ -54,6 +60,7 @@ components to produce mechanical movement.
 f. Established serial communication between Raspberry Pi and ESP32
 
 ## Data Collection
+
 The FER2013 (Facial Expression Recognition 2013) dataset was downloaded from Kaggle
 (https://www.kaggle.com/datasets/msambare/fer2013). From this about 400 per class was
 used in training and around 200 was used for testing purpose. The below image shows the

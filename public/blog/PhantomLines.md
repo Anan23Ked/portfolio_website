@@ -80,7 +80,9 @@ An index number for the LED, sent over MQTT from Unity and used to communicate w
 Below is a video demonstration of the working product. Instilling a fluid movement of the lights on the stick as it intersects with the various planes of the 3D model in AR space.
 
 <div align="center">
-<iframe width="413" height="735" src="https://www.youtube.com/embed/_hp117yY0mA" title="Phantom Lines" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+  <div class="responsive-iframe portrait">
+    <iframe src="https://www.youtube.com/embed/_hp117yY0mA" title="Phantom Lines" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+  </div>
 </div>
  
 
