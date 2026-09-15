@@ -7,7 +7,7 @@ function Reveal({ children, delay = 0, className = '' }) {
 }
 
 const timeline = [
-  { year: '2026', title: 'First Institutional Exhibition', body: 'First work to be shown in an institutional context. A kinetic installation that responds to the presence movements and how visitors interact with ratwork through touch. A way to infer visitor behaviour in the context of art.' },
+  { year: '2026', title: 'First Institutional Exhibition', body: 'First work to be shown in an institutional context. A kinetic work that responds to the movements of visitors in an exhibition. Visualizing movement pattenrs as a interractive installation.' },
   { year: '2025', title: 'Started a Masters Degree', body: 'Pursuing my masters drgree in Connected Environments at UCL, London. Became quite interested in the intersection of technology and art where electronics meets creative outputs and experiences.' },
   { year: '2023', title: 'Software Development Role', body: 'Worked for almost 2 years in this sector. Scalling up applications, developing interconnected systems and building user interfaces. Gained an interest in how electronics works and how to program them.' },
   { year: '2019', title: 'Started Bachelors Degree in Computer Science', body: 'Started in software and learnt building data infrastructure and software applications — the technical foundation that now underpins the installation work.' },

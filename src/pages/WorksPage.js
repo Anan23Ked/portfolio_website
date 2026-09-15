@@ -54,8 +54,9 @@ export default function Installations() {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-px bg-[#F8F3D6] shadow-[0_0_80px_rgba(255,220,120,0.48)] border border-cream-400/60">
           {[
             { step: '01', title: 'Sense', body: 'Gather data from spaces and body- from things and people, from product and processes.' },
-            { step: '02', title: 'Communicate', body: 'Raw sensor data is mapped in real time to visual, sonic, or structural parameters through custom algorithms.' },
-            { step: '03', title: 'Deploy', body: 'Something tangible — a device, interactive works, controllable product.' },
+            { step: '02', title: 'Deploy', body: 'The physical space that it sits within' },
+            { step: '03', title: 'Communicate', body: 'Raw sensor data is mapped in real time to visual, sonic, or structural parameters through custom algorithms.' },
+
           ].map(({ step, title, body }) => (
             <Reveal key={step}>
               <div className="bg-cream-100 p-10 h-full">
