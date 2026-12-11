@@ -11,7 +11,7 @@ export default function Footer() {
   return (
     <footer className="border-t border-cream-400/60 px-10 md:px-16 lg:px-20 py-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
       <span className="label">© 2025 Ananya Kedlaya</span>
-      <div className="flex items-center gap-8">
+      <div className="flex flex-wrap items-center gap-x-8 gap-y-3">
         {socials.map(({ label, href }) => (
           <a
             key={label}
