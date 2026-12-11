@@ -28,7 +28,7 @@ export default function Home() {
 
       {/* ── HERO ── */}
       <section className="grid grid-cols-1 md:grid-cols-2 min-h-[92vh] border-b border-cream-400/60">
-        <div className="flex flex-col justify-end px-6 sm:px-10 md:px-16 lg:px-20 py-16 border-b md:border-b-0 md:border-r border-cream-400/60">
+        <div className="flex flex-col justify-end px-10 md:px-16 lg:px-20 py-16 border-b md:border-b-0 md:border-r border-cream-400/60">
           <Reveal><p className="label mb-6">Artist & Creative Technologist</p></Reveal>
           <Reveal delay={100}>
             <h1 className="font-serif text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-normal leading-[1.05] text-ink mb-6">
@@ -67,17 +67,17 @@ export default function Home() {
 
       {/* ── INSTALLATIONS ── */}
       <section className="border-b border-cream-400/60 bg-transparent">
-        <div className="px-6 sm:px-10 md:px-16 lg:px-20 py-5 border-b border-cream-400/60 flex items-center justify-between">
+        <div className="px-10 md:px-16 lg:px-20 py-5 border-b border-cream-400/60 flex items-center justify-between">
           <span className="label text-stone-dark">Works</span>
           <Link to="/works" className="label text-ink hover:text-stone-warm transition-colors">View all →</Link>
         </div>
 
         {/* Featured installation */}
         <div className="grid grid-cols-1 md:grid-cols-2 border-b border-cream-400/60">
-          <div className="aspect-video md:aspect-auto min-h-64 overflow-hidden border-b md:border-b-0 md:border-r border-cream-400/60">
+          <div className="w-full aspect-video md:aspect-auto min-h-64 overflow-hidden border-b md:border-b-0 md:border-r border-cream-400/60">
             <InstallationGraphic id={works[0].id} dark={false} className="w-full h-full" />
           </div>
-          <Reveal className="flex flex-col justify-end p-6 sm:p-10 md:p-16">
+          <Reveal className="flex flex-col justify-end px-10 py-6 sm:p-10 md:p-16">
             <span className="font-mono text-[10px] text-stone-dark tracking-widest2 block mb-8">{works[0].num}</span>
             <div className="flex gap-2 flex-wrap mb-5">
               {works[0].tags.map(t => (
@@ -109,7 +109,7 @@ export default function Home() {
         <div className="grid grid-cols-1 sm:grid-cols-3">
           {works.slice(2, 5).map((work, i) => (
             <Link key={work.id} to={`/works/${work.id}`}
-              className={`group border-r border-cream-400/60 p-6 sm:p-8 flex flex-col gap-4 hover:bg-cream-200/50 transition-colors duration-200 ${i === 2 ? 'border-r-0' : ''}`}>
+              className={`group border-r border-cream-400/60 px-10 py-6 sm:p-8 flex flex-col gap-4 hover:bg-cream-200/50 transition-colors duration-200 ${i === 2 ? 'border-r-0' : ''}`}>
               <div className="aspect-[4/3] overflow-hidden">
                 <InstallationGraphic id={work.id} dark={false} />
               </div>
