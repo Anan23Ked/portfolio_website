@@ -82,7 +82,7 @@ export default function Home() {
 
         {/* Featured installation */}
         <div className="grid grid-cols-1 md:grid-cols-2 border-b border-cream-400/60">
-          <div className="aspect-video md:aspect-auto min-h-64 overflow-hidden flex items-center p-10 justify-center border-b md:border-b-0 md:border-r border-cream-400/60">
+          <div className="min-h-64 overflow-hidden flex items-center p-10 justify-center border-b md:border-b-0 md:border-r border-cream-400/60">
           
               <img src={coverImageHome } alt={works[3].title} className="w-1/2 h-auto object-cover group-hover:scale-105 transition-transform duration-200" />
           </div>

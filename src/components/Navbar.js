@@ -49,7 +49,7 @@ export default function Navbar() {
             className={
               `label transition-colors duration-200 ${isLinkActive(to)
                 ? 'text-ink after:block after:h-px after:w-full after:bg-ink after:mt-1'
-                : 'text-[#8B8000] hover:text-ink'}`
+                : 'text-[#543a35] hover:text-ink'}`
             }
           >
             {label}

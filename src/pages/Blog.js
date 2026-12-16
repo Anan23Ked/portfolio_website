@@ -57,7 +57,7 @@ export default function Blog() {
             <Reveal key={post.id || post.slug} delay={i * 60}>
               <Link to={`/blog/${post.id || post.slug}`}
                 className="group flex flex-col md:flex-row md:items-start gap-4 md:gap-12 px-10 md:px-16 lg:px-20 py-10 hover:bg-cream-200/40 transition-colors duration-200">
-                <span className="font-mono text-[11px] text-stone-muted w-28 flex-shrink-0 pt-1">{post.date}</span>
+                <span className="font-mono text-[11px] text-[#543a35] w-28 flex-shrink-0 pt-1">{post.date}</span>
                 <div className="flex-1 min-w-0">
                   <h3 className="font-serif text-2xl text-ink font-normal mb-1 group-hover:opacity-70 transition-opacity leading-snug">
                     {post.title}

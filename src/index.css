@@ -25,7 +25,7 @@
 
 @layer components {
   .label {
-    @apply text-[10px] tracking-widest2 uppercase font-sans text-stone-muted;
+    @apply text-[10px] tracking-widest2 uppercase font-sans text-blue-900/80;
   }
 
   .divider {
